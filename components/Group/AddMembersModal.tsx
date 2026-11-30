@@ -25,6 +25,8 @@ interface AddMembersModalProps {
 	onDeleteMember: (personId: string) => void;
 	/** Puts someone who left back on new expenses. */
 	onBringBackMember: (personId: string) => void;
+	/** "This is me": you are this member (a duplicate of you is merged into them). */
+	onClaimMember: (personId: string) => void;
 }
 
 /**
@@ -42,6 +44,7 @@ export const AddMembersModal = ({
 	onSetNickname,
 	onDeleteMember,
 	onBringBackMember,
+	onClaimMember,
 }: AddMembersModalProps) => {
 	const [memberName, setMemberName] = React.useState("");
 	const [memberUpi, setMemberUpi] = React.useState("");
@@ -206,6 +209,12 @@ export const AddMembersModal = ({
 												)}
 												{nickname && (
 													<span className="block truncate text-xs text-ink-muted">Others see “{member.name}”</span>
+												)}
+												{/* In a shared group, someone who joined on their own phone is already somebody. */}
+												{!isMe && !member.left && !(shared && member.joined) && (
+													<button type="button" onClick={() => onClaimMember(member.id)} className="text-xs font-semibold text-brand-700 hover:underline">
+														This is me
+													</button>
 												)}
 											</span>
 										)}

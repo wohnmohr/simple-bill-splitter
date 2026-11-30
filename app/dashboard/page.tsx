@@ -85,7 +85,7 @@ export default function Home() {
 	const [quickAddSaves, setQuickAddSaves] = useState(0);
 	const [viewingExpenseId, setViewingExpenseId] = useState<string | null>(null);
 	/** What the delete prompt is asking about. */
-	const [deleting, setDeleting] = useState<{ kind: "group" | "member" | "expense"; id: string } | null>(null);
+	const [deleting, setDeleting] = useState<{ kind: "group" | "member" | "expense" | "claim"; id: string } | null>(null);
 	const [editingExpenseId, setEditingExpenseId] = useState<string | null>(null);
 	const [editExpenseData, setEditExpenseData] = useState<{
 		amount: string;
@@ -125,7 +125,7 @@ export default function Home() {
 	// Back from a group goes to the group list (after closing any sheet on top).
 	useBackClose(selectedGroupId !== null, () => setSelectedGroupId(null), true);
 
-	const { addMember, updateMemberUpi, renameMember, markJoined, setNickname, deleteMember, bringBackMember } = useGroupMembers(setGroups, currentGroup);
+	const { addMember, updateMemberUpi, renameMember, markJoined, setNickname, deleteMember, bringBackMember, claimMember } = useGroupMembers(setGroups, currentGroup);
 
 	const { addExpense, updateExpense, deleteExpense, recordPayment, addComment } = useExpenses(
 		groups,
@@ -409,8 +409,24 @@ export default function Home() {
 	const editingExpense = expenses.find((e) => e.id === editingExpenseId);
 	const editPeople = people.filter((p) => !p.left || (editingExpense && isOnEntry(editingExpense, p.id)));
 
-	/** Every delete asks first. Built each render so it acts on the latest data. */
+	/** Every delete, and merging yourself into someone, asks first. Built each render so it acts on the latest data. */
 	const deletePrompt = (): ConfirmState => {
+		if (deleting?.kind === "claim") {
+			const name = nameOf(deleting.id);
+			const mine = currentGroup?.meId ? entriesWith(expenses, currentGroup.meId) : 0;
+			return {
+				title: `Are you ${name}?`,
+				detail: mine > 0
+					? `Your ${mine === 1 ? "entry moves" : `${mine} entries move`} to ${name}, and every split is worked out again.`
+					: `You'll be ${name} in this group.`,
+				action: "Yes, that's me",
+				tone: "primary",
+				onConfirm: () => {
+					claimMember(deleting.id);
+					track("member_claimed", { merged: mine > 0 });
+				},
+			};
+		}
 		if (deleting?.kind === "group") {
 			const group = groups.find((g) => g.id === deleting.id);
 			if (!group) return null;
@@ -750,6 +766,7 @@ export default function Home() {
 						onSetNickname={setNickname}
 						onDeleteMember={(id) => setDeleting({ kind: "member", id })}
 						onBringBackMember={bringBackMember}
+						onClaimMember={(id) => setDeleting({ kind: "claim", id })}
 					/>
 				)}
 
