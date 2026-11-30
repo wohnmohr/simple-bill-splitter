@@ -74,9 +74,13 @@ const config: Config = {
             transform: "translateY(0)",
           },
         },
+        caret: {
+          "50%": { opacity: "0" },
+        },
       },
       animation: {
         "fade-in-up": "fade-in-up 0.5s ease-out forwards",
+        caret: "caret 1s steps(1) infinite",
       },
     },
   },

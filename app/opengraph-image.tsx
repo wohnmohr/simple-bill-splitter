@@ -2,7 +2,7 @@ import { C, DISPLAY, OG_SIZE, PayButton, Surface, ogCard } from "@/lib/ogCard";
 
 export const runtime = "nodejs";
 
-export const alt = "SplitBiller: split bills with friends, privately. No signup, no app.";
+export const alt = "SplitBiller: split a bill in one sentence. Private, no signup, no app.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -33,8 +33,8 @@ const Row = ({ from, to, amount, pay }: { from: string; to: string; amount: stri
 /** The site's preview: the hero line beside the settle-up screen it leads to (as on the landing page). */
 export default function OpengraphImage() {
 	return ogCard({
-		title: "Split bills, privately",
-		sub: "Who owes whom in seconds, end-to-end encrypted. No signup, no app download.",
+		title: "Split a bill in one sentence",
+		sub: "Type it like a text, get the group and who owes whom. End-to-end encrypted, no signup.",
 		visual: (
 			<Surface>
 				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
