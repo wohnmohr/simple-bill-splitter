@@ -45,6 +45,10 @@ export const LATER: PlannedItem[] = [
 /** Most recent first. */
 export const SHIPPED: { month: string; items: ShippedItem[] }[] = [
 	{
+		month: "December 2026",
+		items: [{ title: "See a bill typed as one sentence turn into a group, right on the home page", href: "/" }],
+	},
+	{
 		month: "November 2026",
 		items: [
 			{ title: "Secret Santa: turn the draw into a group for the party costs", href: "/secret-santa-generator" },
