@@ -840,7 +840,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		slug: "split-swiggy-zomato-bill",
 		calculator: "order",
 		title: "Split Swiggy / Zomato Bill",
-		metaTitle: "Split a Swiggy or Zomato Order from a Screenshot — Delivery Fee, GST & Discounts",
+		metaTitle: "Split a Swiggy or Zomato Order — Delivery Fee, GST & Discounts",
 		metaDescription:
 			"Scan your Swiggy, Zomato or Instamart order screenshot, tap who had what, and get each person’s fair share with delivery fee, GST and discounts included. Read on your phone, free, no signup.",
 		headline: "Split a Swiggy or Zomato order fairly",
@@ -1089,7 +1089,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		slug: "group-contribution-collector",
 		calculator: "contribution",
 		title: "Group Contribution Collector",
-		metaTitle: "Group Contribution Collector — Collect Equal Amounts for Gifts, Chanda & Events",
+		metaTitle: "Group Contribution Collector — Gifts, Chanda & Events by UPI",
 		metaDescription:
 			"Collect equal contributions for a gift, festival or event: the per-person amount, a UPI QR, a WhatsApp message and a tick-list of who has paid. Free, no signup.",
 		headline: "Collect contributions without the chasing",

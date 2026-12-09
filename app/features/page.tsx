@@ -8,7 +8,7 @@ import { TrackedLink } from "@/components/UI/TrackedLink";
 import { FEATURES } from "@/content/features";
 
 export const metadata: Metadata = {
-	title: "Features | SplitBiller",
+	title: "SplitBiller Features — Groups, UPI Settle-Up, Encrypted Sharing",
 	description:
 		"Everything SplitBiller does, in short clips: groups without signup, equal or percentage splits, fewest-payment settle up, one-tap UPI, encrypted share links, synced groups, themes, split links and free calculators.",
 	alternates: { canonical: "/features" },
