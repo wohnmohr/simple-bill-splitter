@@ -12,7 +12,7 @@ import { TEMPLATES } from "@/utils/payStory";
 export const metadata: Metadata = {
 	title: "Free bill-splitting tools and calculators | SplitBiller",
 	description:
-		"Every SplitBiller tool in one place: split links that collect money by UPI, restaurant, trip, rent and electricity splitters, GST and UPI fee calculators, Secret Santa and more. Free, no signup.",
+		"Every SplitBiller tool in one place: UPI collection links, restaurant, trip, rent and electricity splitters, GST and UPI fee calculators. Free, no signup.",
 	alternates: { canonical: "/tools" },
 };
 
