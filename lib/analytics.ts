@@ -25,6 +25,7 @@ export type AnalyticsEvent =
 	| "group_reopened"
 	| "group_next_started"
 	| "dashboard_member_added"
+	| "member_claimed"
 	| "dashboard_expense_added"
 	| "expense_suggestion_used"
 	| "expense_comment_added"
