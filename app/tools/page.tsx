@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/Landing/SiteFooter";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { ALL_TOOL_SLUGS, TOOL_PAGES, type ToolSlug } from "@/content/tools";
 import { TEMPLATES } from "@/utils/payStory";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { itemListLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
 	title: "Free bill-splitting tools and calculators | SplitBiller",
@@ -59,6 +61,7 @@ const SECTIONS = ungrouped.length ? [...GROUPS, { id: "more", title: "More", slu
 export default function ToolsPage() {
 	return (
 		<main className="page-shell min-h-screen bg-paper text-ink">
+			<JsonLd data={itemListLd(ALL_TOOL_SLUGS.map((slug) => [TOOL_PAGES[slug].title, `/${slug}`]))} />
 			<SiteNav current="tools" />
 
 			<header className="px-4 pb-10 pt-12 text-center sm:px-6 sm:pb-12 sm:pt-16">
