@@ -6,7 +6,8 @@ import { Button } from "@/components/UI/Button";
 import type { Currency } from "@/types";
 import { formatCurrency, fromDateInput, toDateInput } from "@/utils/formatting";
 import { MAX_AMOUNT } from "@/utils/groupOps";
-import type { QuickField, QuickPerson, QuickResolved, QuickResolvedExpense } from "@/utils/quickAdd";
+import { claimMe, type QuickField, type QuickPerson, type QuickResolved, type QuickResolvedExpense } from "@/utils/quickAdd";
+import { nameKey } from "@/utils/text";
 
 interface QuickAddPreviewProps {
 	quick: QuickResolved;
@@ -34,9 +35,9 @@ const problem = (e: QuickResolvedExpense): string | null => {
 /** Highlights a field the parser filled in or wasn't sure of, until it is touched. */
 const Check = ({ on, children }: { on: boolean; children: ReactNode }) =>
 	on ? (
-		<div className="-mx-2 rounded-xl bg-amber-400/10 px-2 py-1.5 ring-1 ring-amber-500/60">
+		<div className="-mx-2 rounded-xl bg-warning-soft px-2 py-1.5 ring-1 ring-warning/60">
 			{children}
-			<p className="mt-1 text-xs font-medium text-amber-700">Check this: we guessed.</p>
+			<p className="mt-1 text-xs font-medium text-warning">Check this: we guessed.</p>
 		</div>
 	) : (
 		<>{children}</>
@@ -51,6 +52,8 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 	const [expenses, setExpenses] = useState(quick.expenses);
 	const [groupName, setGroupName] = useState(quick.groupName ?? quick.expenses[0]?.description ?? "");
 	const [edited, setEdited] = useState(false);
+	// The text named people but never said which one is typing: ask before showing any split.
+	const [askingMe, setAskingMe] = useState(!!quick.askMe);
 
 	const used = new Set(expenses.flatMap((e) => [e.paidBy, ...e.participants]));
 	const shown = people.filter((p) => !p.isNew || used.has(p.key));
@@ -68,25 +71,20 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 		setEdited(true);
 		setPeople((prev) => prev.map((p) => (p.key === key ? { ...p, name, unsure: false } : p)));
 	};
-	/** "That's me": the person typing is a member the group already has. */
-	const claimMe = (memberKey: string) => {
-		const meKey = people.find((p) => p.isMe)!.key;
-		const swap = (k: string) => (k === meKey ? memberKey : k);
-		setEdited(true);
-		setPeople((prev) => prev.filter((p) => p.key !== meKey).map((p) => (p.key === memberKey ? { ...p, isMe: true } : p)));
-		setExpenses((prev) =>
-			prev.map((e) => ({
-				...e,
-				paidBy: swap(e.paidBy),
-				participants: [...new Set(e.participants.map(swap))],
-				weights: e.weights && Object.fromEntries(Object.entries(e.weights).map(([k, v]) => [swap(k), v])),
-			}))
-		);
+	/** "That's me": the person typing is someone already in the preview. */
+	const claim = (key: string) => {
+		const next = claimMe({ ...quick, people, expenses }, key);
+		setPeople(next.people);
+		setExpenses(next.expenses);
+		setAskingMe(false);
 	};
+	/** Someone else here with the name typed as yours: the same person, never a second one. */
+	const twinOf = (p: QuickPerson) =>
+		p.isMe && p.name.trim() ? people.find((o) => o !== p && nameKey(o.name) === nameKey(p.name)) : undefined;
 
 	const errors = expenses.map(problem);
-	const unnamed = newPeople.some((p) => !p.name.trim());
-	const ready = expenses.length > 0 && errors.every((e) => !e) && !unnamed && (!newGroup || groupName.trim());
+	const unnamed = newPeople.some((p) => !p.name.trim() || twinOf(p));
+	const ready = !askingMe && expenses.length > 0 && errors.every((e) => !e) && !unnamed && (!newGroup || groupName.trim());
 
 	return (
 		<Modal isOpen onClose={onClose} title={newGroup ? "New group" : "Check and add"}>
@@ -95,6 +93,21 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 					<TextInput label="Group name" value={groupName} onChange={(e) => setGroupName(e.target.value)} maxLength={60} />
 				)}
 
+				{askingMe ? (
+					<fieldset>
+						<legend className="mb-2 font-display text-lg font-semibold text-ink">Which one are you?</legend>
+						<div className="flex flex-wrap gap-2">
+							{people.filter((p) => !p.isMe).map((p) => (
+								<button key={p.key} type="button" onClick={() => claim(p.key)} className="min-h-11 rounded-full border border-line-strong px-4 font-medium text-ink hover:bg-paper">
+									{p.name}
+								</button>
+							))}
+							<button type="button" onClick={() => setAskingMe(false)} className="min-h-11 rounded-full px-4 font-medium text-ink-muted hover:bg-paper">
+								None of these
+							</button>
+						</div>
+					</fieldset>
+				) : <>
 				{newPeople.length > 0 && (
 					<fieldset>
 						<legend className="mb-2 text-[13px] font-semibold text-ink-soft">
@@ -112,11 +125,19 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 										onChange={(e) => renamePerson(p.key, e.target.value)}
 										maxLength={40}
 									/>
+									{twinOf(p) && (
+										<p className="mt-1.5 text-sm text-negative">
+											{twinOf(p)!.name} is already here.{" "}
+											<button type="button" onClick={() => (setEdited(true), claim(twinOf(p)!.key))} className="font-semibold text-brand-700 underline">
+												That&apos;s me
+											</button>
+										</p>
+									)}
 									{p.isMe && people.some((m) => !m.isNew) && (
 										<div className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
 											Or you are
 											{people.filter((m) => !m.isNew).map((m) => (
-												<button key={m.key} type="button" onClick={() => claimMe(m.key)} className="rounded-full border border-line-strong px-3 py-1 font-medium text-ink hover:bg-paper">
+												<button key={m.key} type="button" onClick={() => (setEdited(true), claim(m.key))} className="rounded-full border border-line-strong px-3 py-1 font-medium text-ink hover:bg-paper">
 													{m.name}
 												</button>
 											))}
@@ -226,9 +247,15 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 									</div>
 									{e.weights && (
 										<ul className="mt-2 flex flex-col gap-1.5">
-											{e.participants.map((k) => (
-												<li key={k} className="flex items-center gap-2 text-sm">
-													<span className="flex-1 truncate text-ink">{nameOf(k)}</span>
+											{e.participants.map((k) => {
+												// A share the text didn't state stands out until it's checked.
+												const guess = flagged("split") && e.guessed?.includes(k);
+												return (
+												<li key={k} className={`flex items-center gap-2 text-sm ${guess ? "-mx-1.5 rounded-lg bg-surface px-1.5 py-1 ring-2 ring-warning" : ""}`}>
+													<span className="flex-1 truncate text-ink">
+														{nameOf(k)}
+														{guess && <span className="ml-1.5 text-xs font-semibold text-warning">guessed</span>}
+													</span>
 													<NumberInput
 														aria-label={`Share for ${nameOf(k)}`}
 														min={0}
@@ -242,7 +269,8 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 														onChange={(v) => editExpense(i, { weights: { ...e.weights, [k]: Number(v) || 0 } }, "split")}
 													/>
 												</li>
-											))}
+												);
+											})}
 										</ul>
 									)}
 								</Check>
@@ -265,6 +293,8 @@ export const QuickAddPreview = ({ quick, currency, newGroup, onConfirm, onClose 
 						</section>
 					);
 				})}
+
+				</>}
 
 				<p className="text-xs text-ink-muted">Read on this device. Nothing you typed was sent anywhere.</p>
 

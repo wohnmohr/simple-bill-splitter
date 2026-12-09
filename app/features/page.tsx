@@ -8,7 +8,7 @@ import { TrackedLink } from "@/components/UI/TrackedLink";
 import { FEATURES } from "@/content/features";
 
 export const metadata: Metadata = {
-	title: "Features | SplitBiller",
+	title: "SplitBiller Features — Groups, UPI Settle-Up, Encrypted Sharing",
 	description:
 		"Everything SplitBiller does, in short clips: groups without signup, equal or percentage splits, fewest-payment settle up, one-tap UPI, encrypted share links, synced groups, themes, split links and free calculators.",
 	alternates: { canonical: "/features" },
@@ -58,8 +58,7 @@ export default function FeaturesPage() {
 							}`}
 						>
 							<div className={i % 2 && !wide ? "lg:order-2" : ""}>
-								<p className="text-sm font-semibold uppercase tracking-wide text-brand-700">{f.eyebrow}</p>
-								<h2 id={`${f.id}-title`} className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+								<h2 id={`${f.id}-title`} className="font-display text-3xl font-semibold sm:text-4xl">
 									{f.title}
 								</h2>
 								<p className="mt-4 text-lg text-ink-soft">{f.body}</p>

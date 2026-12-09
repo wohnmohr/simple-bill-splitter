@@ -9,7 +9,7 @@
  * Pure functions with only type imports, so they run in the browser and in node tests.
  */
 import type { Expense, Group, Person } from "@/types";
-import { expensePayers } from "@/utils/calculations";
+import { expensePayers, payerFields } from "@/utils/calculations";
 
 /** Whether this person paid for or shares the entry. */
 export const isOnEntry = (e: Expense, personId: string) => expensePayers(e).has(personId) || e.participants.includes(personId);
@@ -46,6 +46,48 @@ export const bringBack = (group: Group, personId: string): Group => ({
 		return back;
 	}),
 });
+
+/** `record` with `from`'s amount added to `into`'s. */
+const moveKey = (record: Record<string, number> | undefined, from: string, into: string) => {
+	if (!record || !(from in record)) return record;
+	const { [from]: moved, ...rest } = record;
+	return { ...rest, [into]: (rest[into] ?? 0) + moved };
+};
+
+/**
+ * "This is me": you and `personId` are one person (say, "Adam (2)" made by
+ * typing your own name). Everything you paid for, shared or wrote moves onto
+ * them, so each split is worked out again without the duplicate, and they
+ * become you. Nothing is deleted: your old entry is removed like any member,
+ * which in a shared group only marks it as left.
+ */
+export function claimMember(group: Group, personId: string): Group {
+	const from = group.meId;
+	const into = group.members.find((m) => m.id === personId);
+	if (!into) return group;
+	const joined = { ...group, members: group.members.map((m) => (m === into ? { ...m, joined: true as const } : m)), meId: personId };
+	if (!from || from === personId) return joined;
+	const swap = (id: string) => (id === from ? personId : id);
+	const merged: Group = {
+		...joined,
+		expenses: group.expenses.map((e) => {
+			if (!isOnEntry(e, from) && e.recordedBy !== from) return e;
+			const moved: Expense = {
+				...e,
+				...(e.payers ? payerFields(moveKey(e.payers, from, personId)!) : { paidBy: swap(e.paidBy) }),
+				participants: [...new Set(e.participants.map(swap))],
+				percentages: moveKey(e.percentages, from, personId),
+				amounts: moveKey(e.amounts, from, personId),
+				shares: moveKey(e.shares, from, personId),
+				recordedBy: e.recordedBy && swap(e.recordedBy),
+			};
+			// Keys that were never there stay absent, so the entry looks as it did.
+			return Object.fromEntries(Object.entries(moved).filter(([, v]) => v !== undefined)) as Expense;
+		}),
+		...(group.comments ? { comments: group.comments.map((c) => (c.by === from ? { ...c, by: personId } : c)) } : {}),
+	};
+	return { ...removeMember(merged, from), meId: personId };
+}
 
 /** Who shared the group. Groups shared before hosts were recorded fall back to the first person added, usually whoever made it. */
 export const hostOf = (group: Group): string | undefined => group.hostId ?? group.members[0]?.id;

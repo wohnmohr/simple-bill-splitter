@@ -6,6 +6,7 @@ import { useMediaQuery } from "@mantine/hooks";
 import { Link2, Plus, UserPlus } from "lucide-react";
 import { Tab, Currency, Expense, Group, Settlement, SplitChoice } from "@/types";
 import { CURRENCIES, DEFAULT_CURRENCY, MAX_GROUPS } from "@/constants";
+import { localCurrency } from "@/utils/localCurrency";
 import { calculateBalances, calculateSettlements, enteredWeights, minorUnits, splitChoice } from "@/utils/calculations";
 import { useGroups } from "@/hooks/useGroups";
 import { useGroupMembers } from "@/hooks/useGroupMembers";
@@ -57,7 +58,7 @@ import { QuickAddBox } from "@/components/QuickAdd/QuickAddBox";
 import { QuickAddPreview } from "@/components/QuickAdd/QuickAddPreview";
 
 /** A new group from a typed sentence is in the currency it was written in ("$50"), else rupees. */
-const quickCurrency = (quick: QuickResolved) => CURRENCIES.find((c) => c.code === quick.currency) ?? DEFAULT_CURRENCY;
+const quickCurrency = (quick: QuickResolved) => CURRENCIES.find((c) => c.code === quick.currency) ?? localCurrency();
 
 export default function Home() {
 	const router = useRouter();
@@ -88,7 +89,7 @@ export default function Home() {
 	const [quickAddSaves, setQuickAddSaves] = useState(0);
 	const [viewingExpenseId, setViewingExpenseId] = useState<string | null>(null);
 	/** What the delete prompt is asking about. */
-	const [deleting, setDeleting] = useState<{ kind: "group" | "member" | "expense"; id: string } | null>(null);
+	const [deleting, setDeleting] = useState<{ kind: "group" | "member" | "expense" | "claim"; id: string } | null>(null);
 	const [editingExpenseId, setEditingExpenseId] = useState<string | null>(null);
 	const [editExpenseData, setEditExpenseData] = useState<{
 		amount: string;
@@ -128,7 +129,7 @@ export default function Home() {
 	// Back from a group goes to the group list (after closing any sheet on top).
 	useBackClose(selectedGroupId !== null, () => setSelectedGroupId(null), true);
 
-	const { addMember, updateMemberUpi, renameMember, markJoined, setNickname, deleteMember, bringBackMember } = useGroupMembers(setGroups, currentGroup);
+	const { addMember, updateMemberUpi, renameMember, markJoined, setNickname, deleteMember, bringBackMember, claimMember } = useGroupMembers(setGroups, currentGroup);
 
 	const { addExpense, updateExpense, deleteExpense, recordPayment, addComment } = useExpenses(
 		groups,
@@ -172,8 +173,8 @@ export default function Home() {
 		setToast({
 			id: undo.toastId,
 			message: undo.ids.length === 1
-				? `${nameOf(s.from)} paid ${nameOf(s.to)} ${formatCurrency(s.amount, currency)}${streak ? ` · Settle streak ${streak}` : ""}`
-				: `${undo.ids.length} payments marked paid`,
+				? `Recorded: ${nameOf(s.from)} paid ${nameOf(s.to)} ${formatCurrency(s.amount, currency)}${streak ? ` · Settle streak ${streak}` : ""}`
+				: `Recorded ${undo.ids.length} payments as paid`,
 			actionLabel: "Undo",
 			onAction: () => undo.ids.forEach((id) => deleteExpense(id)),
 		});
@@ -286,7 +287,7 @@ export default function Home() {
 
 	// The first run's form: the group is made around its first expense, named after it.
 	const handleFirstExpense = (input: FirstExpenseInput) => {
-		const ok = createGroup(input.description || "Shared expenses", DEFAULT_CURRENCY, (g) => applyQuickAdd(g, firstExpense(input)));
+		const ok = createGroup(input.description || "Shared expenses", localCurrency(), (g) => applyQuickAdd(g, firstExpense(input)));
 		if (!ok) return;
 		rememberMyName(input.myName);
 		track("first_expense_added", { participant_count: input.others.length + 1 });
@@ -424,8 +425,24 @@ export default function Home() {
 	const editingExpense = expenses.find((e) => e.id === editingExpenseId);
 	const editPeople = people.filter((p) => !p.left || (editingExpense && isOnEntry(editingExpense, p.id)));
 
-	/** Every delete asks first. Built each render so it acts on the latest data. */
+	/** Every delete, and merging yourself into someone, asks first. Built each render so it acts on the latest data. */
 	const deletePrompt = (): ConfirmState => {
+		if (deleting?.kind === "claim") {
+			const name = nameOf(deleting.id);
+			const mine = currentGroup?.meId ? entriesWith(expenses, currentGroup.meId) : 0;
+			return {
+				title: `Are you ${name}?`,
+				detail: mine > 0
+					? `Your ${mine === 1 ? "entry moves" : `${mine} entries move`} to ${name}, and every split is worked out again.`
+					: `You'll be ${name} in this group.`,
+				action: "Yes, that's me",
+				tone: "primary",
+				onConfirm: () => {
+					claimMember(deleting.id);
+					track("member_claimed", { merged: mine > 0 });
+				},
+			};
+		}
 		if (deleting?.kind === "group") {
 			const group = groups.find((g) => g.id === deleting.id);
 			if (!group) return null;
@@ -521,6 +538,15 @@ export default function Home() {
 									onRename={(name) => renameGroup(currentGroup.id, name)}
 									syncStatus={sync.status[currentGroup.id]}
 									onChangeMe={() => setIdentityAsk("pick")}
+									onSettle={
+										settlements.length > 0
+											? () => {
+													handleTabChange("settlements");
+													// After the tab renders, so the scroll lands on the settle cards.
+													setTimeout(() => document.getElementById("tab-settlements")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+												}
+											: undefined
+									}
 								/>
 
 								{currentGroup.members.length === 0 && (
@@ -641,8 +667,9 @@ export default function Home() {
 										)}
 										</div>
 
-										{/* On wide screens "Add expense" sits at the top of the side panel instead. */}
-										{!isWide && canAdd && (
+										{/* On wide screens "Add expense" sits at the top of the side panel instead.
+										    Off on Settle up, where it would compete with Pay and cover the cards. */}
+										{!isWide && canAdd && shownTab !== "settlements" && (
 											<FloatingActionButton
 												onClick={() => setShowExpenseForm(true)}
 												showTooltip={expenses.length === 0}
@@ -772,6 +799,7 @@ export default function Home() {
 						onSetNickname={setNickname}
 						onDeleteMember={(id) => setDeleting({ kind: "member", id })}
 						onBringBackMember={bringBackMember}
+						onClaimMember={(id) => setDeleting({ kind: "claim", id })}
 					/>
 				)}
 

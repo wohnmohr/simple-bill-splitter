@@ -1,32 +1,35 @@
-import { ArrowRight, Check, ChevronDown, IndianRupee, Lock, Scale } from "lucide-react";
+import { ArrowRight, ChevronDown, IndianRupee, Lock, Scale } from "lucide-react";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { StickyCta } from "@/components/Landing/StickyCta";
 import { SiteNav } from "@/components/Landing/SiteNav";
 import { SiteFooter } from "@/components/Landing/SiteFooter";
 import { PromoVideo } from "@/components/Landing/PromoVideo";
 import { HeroQuickAdd } from "@/components/Landing/HeroQuickAdd";
+import { SentenceDemo } from "@/components/Landing/SentenceDemo";
 import { UpiQr } from "@/components/Settlements/UpiQr";
 import { ALL_TOOL_SLUGS } from "@/content/tools";
 import { SPLIT_TTL_DAYS } from "@/utils/splitCloud";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { faqPageLd } from "@/lib/jsonLd";
 
-// Bills get split at the table, on a phone with UPI apps; desktop visitors scan to continue there.
+// Bills get split at the table, on a phone; desktop visitors scan to continue there.
 const PHONE_APP_URL = `${SITE_URL}/dashboard?utm_source=desktop_qr`;
 
 const PROMISES = [
 	{ icon: Scale, title: "Who owes whom, in seconds", body: "Split equally, by percentage or exact amounts, and settle in the fewest payments." },
-	{ icon: IndianRupee, title: "Settle in one tap on UPI", body: "GPay, PhonePe, Paytm or any UPI app, with the amount filled in." },
+	{ icon: IndianRupee, title: "One-tap UPI in India", body: "Rupee groups pay through GPay, PhonePe, Paytm or any UPI app, with the amount filled in. Every other currency settles up and marks it paid." },
 	{ icon: Lock, title: "Private by design", body: "No signup. Groups stay on your device, and sharing is end-to-end encrypted." },
 ];
 
 const FAQS = [
 	{
 		q: "How do I split expenses among friends?",
-		a: "Add everyone involved, enter who paid, select participants, and SplitBiller shows who owes whom.",
+		a: "Open SplitBiller, add everyone in the group, then add each expense with who paid and who shared it. SplitBiller works out who owes whom in the fewest payments, and in rupee groups each person pays back by UPI with the amount already filled in.",
 	},
 	{
 		q: "Can I split expenses without creating an account?",
-		a: "Yes. SplitBiller works without login or signup.",
+		a: "Yes. SplitBiller needs no login, signup or app download, for you or your friends. Your groups are saved on your phone, and a group you share opens from the link alone.",
 	},
 	{
 		q: "Is this better than Splitwise?",
@@ -34,64 +37,17 @@ const FAQS = [
 	},
 	{
 		q: "Can I use this on mobile?",
-		a: "Yes. It works in any browser, on any phone.",
+		a: "Yes. SplitBiller works in any browser on Android or iPhone, and you can add it to your home screen to open it like an app.",
 	},
 	{
 		q: "Does it support different currencies?",
-		a: "Yes: rupees by default, plus dollars, euros, pounds and yen.",
+		a: "Yes: rupees, dollars, euros, pounds and yen. New groups start in your local currency, and rupee groups also get one-tap UPI pay links.",
 	},
 	{
 		q: "Do split pages store my data on a server?",
 		a: `Yes, but end-to-end encrypted. Split pages are saved on our server so payments update live for everyone with the link. Each split is encrypted in your browser before upload, and the key stays in your link, which browsers never send to us. Our server only holds scrambled data that we can’t read, and every split is deleted automatically ${SPLIT_TTL_DAYS} days after it’s made. Groups you make in the app stay on your device unless you choose to share them, end-to-end encrypted.`,
 	},
 ];
-
-/** A faithful, static preview of the settle-up screen. */
-const SettlementPreview = () => (
-	<div className="relative mx-auto w-full max-w-sm" aria-hidden>
-		<div className="surface shadow-raised p-4 sm:p-5">
-			<div className="flex items-start justify-between">
-				<div>
-					<p className="font-display text-xl font-semibold text-ink">Goa trip</p>
-					<p className="text-sm text-ink-muted">4 members · 11 expenses</p>
-				</div>
-				<div className="text-right">
-					<p className="label-text">Total</p>
-					<p className="font-semibold tabular-nums text-ink">₹38,460</p>
-				</div>
-			</div>
-			<div className="mt-4 space-y-2.5 border-t border-line pt-4">
-				{[
-					["Rohan", "Priya", "₹6,215"],
-					["Aisha", "Priya", "₹2,940"],
-				].map(([from, to, amt], i) => (
-					<div key={from} className="rounded-xl border border-line p-3">
-						<div className="flex items-center justify-between gap-2">
-							<span className="flex items-center gap-1.5 font-semibold text-ink">
-								{from}
-								<ArrowRight className="h-3.5 w-3.5 text-ink-muted" />
-								{to}
-							</span>
-							<span className="font-semibold tabular-nums text-ink">{amt}</span>
-						</div>
-						{i === 0 && (
-							<div className="mt-2.5 flex items-center justify-center gap-1.5 rounded-lg bg-brand-700 py-2 text-sm font-semibold text-white">
-								<IndianRupee className="h-3.5 w-3.5" />
-								Pay {amt} with UPI
-							</div>
-						)}
-					</div>
-				))}
-			</div>
-		</div>
-		<div className="surface absolute -bottom-5 -left-3 sm:-left-8 hidden sm:flex items-center gap-2 px-3 py-2 shadow-raised">
-			<span className="flex h-6 w-6 items-center justify-center rounded-full bg-positive-soft">
-				<Check className="h-3.5 w-3.5 text-positive" strokeWidth={3} />
-			</span>
-			<span className="text-sm font-medium text-ink">2 payments settle it</span>
-		</div>
-	</div>
-);
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
 	<h2 className="mx-auto mb-10 max-w-2xl text-center font-display text-3xl font-semibold text-ink sm:text-4xl">{children}</h2>
@@ -107,10 +63,10 @@ export const LandingPage = () => {
 				<div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
 					<div className="min-w-0 text-center lg:text-left">
 						<h1 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.05] text-ink">
-							Split bills in&nbsp;₹, settle&nbsp;with&nbsp;UPI
+							Split a bill in one sentence
 						</h1>
 						<p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft lg:mx-0">
-							Who owes whom in seconds — share privately, pay via UPI. No signup, no app download.
+							Type it like a text. SplitBiller makes the group and shows who owes whom. Private and end-to-end encrypted, with no signup.
 						</p>
 						<HeroQuickAdd />
 						<TrackedLink
@@ -126,11 +82,11 @@ export const LandingPage = () => {
 							<p className="text-sm text-ink-muted">
 								<span className="font-medium text-ink">Splitting at the table?</span>
 								<br />
-								Scan to open SplitBiller on your phone, next to your UPI apps.
+								Scan to open SplitBiller on your phone.
 							</p>
 						</div>
 					</div>
-					<SettlementPreview />
+					<SentenceDemo />
 				</div>
 			</header>
 
@@ -169,6 +125,7 @@ export const LandingPage = () => {
 			</section>
 
 			{/* FAQ */}
+			<JsonLd data={faqPageLd(FAQS)} />
 			<section id="faq" className="scroll-mt-16 border-t border-line bg-surface px-4 sm:px-6 py-16 sm:py-20">
 				<div className="mx-auto max-w-3xl">
 					<SectionHeading>Frequently asked questions</SectionHeading>

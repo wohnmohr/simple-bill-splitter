@@ -6,10 +6,14 @@ import { promptInstall, useCanInstall } from "@/lib/installPrompt";
 import { track } from "@/lib/analytics";
 
 const STORAGE_KEY = "splitbiller-install-card";
+const SHOWS_KEY = "splitbiller-install-card-shows";
+/** Visits it's offered on before it steps aside, so it never becomes a fixture people scroll past. */
+const MAX_SHOWS = 3;
 
 /**
  * Offers to put SplitBiller on the home screen, for people already using it.
- * Only where the browser can install it in one tap; dismissing hides it for good.
+ * Only where the browser can install it in one tap, on the first few visits;
+ * dismissing hides it for good.
  */
 export const InstallCard = () => {
 	const canInstall = useCanInstall();
@@ -17,7 +21,7 @@ export const InstallCard = () => {
 
 	useEffect(() => {
 		try {
-			setDismissed(localStorage.getItem(STORAGE_KEY) !== null);
+			setDismissed(localStorage.getItem(STORAGE_KEY) !== null || Number(localStorage.getItem(SHOWS_KEY)) >= MAX_SHOWS);
 		} catch {
 			setDismissed(false);
 		}
@@ -25,7 +29,13 @@ export const InstallCard = () => {
 
 	const visible = canInstall && !dismissed;
 	useEffect(() => {
-		if (visible) track("install_prompt_shown");
+		if (!visible) return;
+		track("install_prompt_shown");
+		try {
+			localStorage.setItem(SHOWS_KEY, String(Number(localStorage.getItem(SHOWS_KEY)) + 1));
+		} catch {
+			/* storage unavailable: it keeps offering */
+		}
 	}, [visible]);
 
 	const remember = (outcome: "dismissed" | "installed") => {

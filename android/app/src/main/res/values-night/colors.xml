@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode follows the site's dark tokens (deep plum, rose accent). -->
+<resources>
+    <color name="surface">#221C22</color>
+    <color name="ink">#F8F3F5</color>
+    <color name="inkMuted">#C0AFBA</color>
+    <color name="positive">#9FD7B3</color>
+    <color name="negative">#FFB4BF</color>
+    <color name="accent">#E8B5CC</color>
+    <color name="onAccent">#321F2A</color>
+</resources>

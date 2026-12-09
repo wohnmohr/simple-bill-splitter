@@ -5,45 +5,27 @@ import { ToolCalculator } from "@/components/Tools/ToolCalculator";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { LogoMark } from "@/components/UI/LogoMark";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { breadcrumbLd, faqPageLd } from "@/lib/jsonLd";
 
-export function ToolJsonLd({ config }: { config: ToolPageConfig }) {
-	const faqLd = {
-		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		mainEntity: config.faqs.map((f) => ({
-			"@type": "Question",
-			name: f.q,
-			acceptedAnswer: {
-				"@type": "Answer",
-				text: f.a,
-			},
-		})),
-	};
-	const appLd = {
-		"@context": "https://schema.org",
-		"@type": "WebApplication",
-		name: `SplitBiller — ${config.title}`,
-		url: `${SITE_URL}/${config.slug}`,
-		applicationCategory: config.schemaCategory ?? "FinanceApplication",
-		operatingSystem: "Any",
-		offers: {
-			"@type": "Offer",
-			price: "0",
-			priceCurrency: "INR",
-		},
-		description: config.metaDescription,
-	};
-
+function ToolJsonLd({ config }: { config: ToolPageConfig }) {
+	const path = `/${config.slug}`;
 	return (
 		<>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+			<JsonLd data={faqPageLd(config.faqs)} />
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "WebApplication",
+					name: `SplitBiller — ${config.title}`,
+					url: `${SITE_URL}${path}`,
+					applicationCategory: config.schemaCategory ?? "FinanceApplication",
+					operatingSystem: "Any",
+					offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+					description: config.metaDescription,
+				}}
 			/>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
-			/>
+			<JsonLd data={breadcrumbLd([["Home", "/"], ["Tools", "/tools"], [config.title, path]])} />
 		</>
 	);
 }
@@ -57,9 +39,6 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 				<div className="max-w-5xl mx-auto flex h-14 items-center justify-between gap-3 min-w-0">
 					<Link href="/" className="flex items-center gap-2 group">
 						<LogoMark />
-						<span className="font-display text-lg font-semibold text-ink">
-							SplitBiller
-						</span>
 					</Link>
 					<div className="flex items-center gap-1 sm:gap-2">
 						<Link href="/tools" className="btn-ghost">
@@ -85,7 +64,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 						{config.subhead}
 					</p>
 					{config.updated && (
-						<p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
+						<p className="text-sm text-ink-muted">
 							Updated {config.updated}
 						</p>
 					)}
@@ -124,7 +103,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 									</p>
 								))}
 								{section.table && (
-									<div className="overflow-x-auto rounded-xl border border-line bg-white">
+									<div className="overflow-x-auto rounded-xl border border-line bg-surface">
 										<table className="w-full text-left text-sm">
 											<thead className="bg-paper text-ink">
 												<tr>
@@ -155,7 +134,24 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 				</section>
 			)}
 
-			<section className="px-4 sm:px-6 py-12 sm:py-16 bg-white border-y border-line">
+			{config.sources && (
+				<section className="px-4 sm:px-6 pb-10">
+					<div className="max-w-3xl mx-auto">
+						<h2 className="text-sm font-semibold text-ink">Sources</h2>
+						<ul className="mt-2 space-y-1 text-sm text-ink-muted">
+							{config.sources.map((s) => (
+								<li key={s.url}>
+									<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-700">
+										{s.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+
+			<section className="px-4 sm:px-6 py-12 sm:py-16 bg-surface border-y border-line">
 				<div className="max-w-3xl mx-auto">
 					<h2 className="text-xl sm:text-2xl font-bold text-ink mb-6 text-center">
 						How it works
@@ -222,7 +218,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 
 			<section className="px-4 sm:px-6 py-8 border-t border-line">
 				<div className="max-w-3xl mx-auto">
-					<h2 className="text-sm font-semibold text-gray-500 mb-3 text-center">
+					<h2 className="text-sm font-semibold text-ink-muted mb-3 text-center">
 						Related tools
 					</h2>
 					<ul className="flex flex-wrap justify-center gap-2">
@@ -230,7 +226,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 							<li key={slug}>
 								<Link
 									href={`/${slug}`}
-									className="inline-block rounded-lg border border-line bg-white px-3 py-2.5 text-sm font-medium text-ink-soft hover:text-brand-700 hover:border-line-strong"
+									className="inline-block rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-medium text-ink-soft hover:text-brand-700 hover:border-line-strong"
 								>
 									{TOOL_PAGES[slug].title}
 								</Link>
@@ -240,7 +236,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 				</div>
 			</section>
 
-			<footer className="px-4 py-8 text-center text-xs text-gray-500">
+			<footer className="px-4 py-8 text-center text-xs text-ink-muted">
 				<Link href="/" className="inline-block py-2 text-indigo-600 hover:underline">
 					SplitBiller
 				</Link>

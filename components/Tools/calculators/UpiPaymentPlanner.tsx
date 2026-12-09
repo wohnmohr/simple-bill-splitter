@@ -8,6 +8,7 @@ import {
 	MAX_FREE_PAYMENT,
 	MAX_SPLIT_TOTAL,
 	MDR_RULES,
+	MDR_STATUS,
 	MerchantType,
 	SMALL_MERCHANT_MONTHLY_LIMIT,
 	minFreePayments,
@@ -147,7 +148,7 @@ export const UpiPaymentPlanner = () => {
 									setTotalStr(String(p));
 									setPick(null);
 								}}
-								className="rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-semibold text-ink-soft hover:border-ink-muted"
+								className="rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-soft hover:border-ink-muted"
 							>
 								{inr(p)}
 							</button>
@@ -197,7 +198,7 @@ export const UpiPaymentPlanner = () => {
 				<p className="flex items-start gap-2 text-xs text-ink-muted">
 					<Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
 					<span>
-						Based on the publicly reported NPCI MDR framework (from 15 Oct 2026). Your bank
+						Based on NPCI’s MDR framework. {MDR_STATUS} Your bank
 						or payment provider may flag repeated payments from one payer, and payers have
 						daily UPI limits — confirm what is allowed before relying on a split.
 					</span>
@@ -269,7 +270,7 @@ export const UpiPaymentPlanner = () => {
 									["You save", inr(saved)],
 								].map(([label, value]) => (
 									<div key={label} className="px-2 py-2.5">
-										<dt className="text-[11px] uppercase tracking-wide text-ink-muted">{label}</dt>
+										<dt className="text-xs text-ink-muted">{label}</dt>
 										<dd className="mt-0.5 text-base font-semibold tabular-nums text-ink">{value}</dd>
 									</div>
 								))}

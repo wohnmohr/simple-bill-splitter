@@ -8,11 +8,13 @@ import { calculateSettlements, minorUnits } from "@/utils/calculations";
 import { formatCurrency } from "@/utils/formatting";
 import { groupUrl } from "@/utils/groupSync";
 import { shownMembers } from "@/utils/identity";
-import { oweMessage, sendViaWhatsApp } from "@/utils/whatsapp";
+import { groupOweMessage, oweMessage, sendViaWhatsApp } from "@/utils/whatsapp";
 import { track, trackError } from "@/lib/analytics";
 import { inviteNudgeKey } from "@/utils/shareImport";
 
 const SENDING = "sending";
+/** The key in `sent` for the group-chat message (people are keyed by member id). */
+const GROUP = "group";
 
 interface InviteNudgeProps {
 	group: Group;
@@ -23,9 +25,10 @@ interface InviteNudgeProps {
 }
 
 /**
- * Once a group has its first expense, asks you to send each person what they
- * owe you, with their own link into the group: "you owe me" gets answered, and
- * the link brings them in. When nobody owes you, it offers the group link.
+ * Once a group has its first expense, asks you to send what's owed to the
+ * group chat in one tap: one message, one link, and each person picks who they
+ * are. Or each person their own link. "You owe me" gets answered, and the link
+ * brings them in. When nobody owes you, it offers the group link.
  * Shown until the card is dismissed, once per group; for a group that was
  * already shared, only once you send from it. Its first Send turns sync on, so
  * that is saved: after a reload the card is still there for everyone else.
@@ -34,8 +37,8 @@ export const InviteNudge = ({ group, shareLink, onInvite }: InviteNudgeProps) =>
 	/** What this device saved for the card: nothing yet, SENDING, or done with ("dismissed", "imported"). */
 	const [mark, setMark] = useState<string | null>("dismissed");
 	/**
-	 * Who you tapped Send for on this visit: "sent", or "copied" on a computer.
-	 * We can't tell if WhatsApp actually sent it, so the row offers to send again.
+	 * Who you tapped Send for on this visit ("group" for the group chat): "sent", or "copied" on a computer.
+	 * We can't tell if WhatsApp actually sent it, so each button offers to send again.
 	 */
 	const [sent, setSent] = useState<Record<string, "sent" | "copied">>({});
 
@@ -73,21 +76,40 @@ export const InviteNudge = ({ group, shareLink, onInvite }: InviteNudgeProps) =>
 		remember("dismissed");
 	};
 
-	// Their own link opens the group as them, on what they owe; the message uses shared names, not nicknames.
-	const send = async (personId: string, amount: number) => {
-		track("invite_nudge_sent", { was_shared: !!group.sync });
+	const about = `I added ${group.name} on SplitBiller`;
+	const sharedName = (id: string) => group.members.find((m) => m.id === id)?.name ?? "";
+	const upiFor = (amount: number) => (group.currency.code === "INR" && me?.upiId ? { id: me.upiId, amount } : undefined);
+
+	// Shares the group (once), sends the message it builds from the link, and marks `key` sent.
+	const send = async (key: string, message: (link: GroupSyncLink) => string) => {
+		track("invite_nudge_sent", { was_shared: !!group.sync, to: key === GROUP ? "group" : "person" });
 		if (mark !== SENDING) remember(SENDING);
 		try {
-			const link = await shareLink();
-			const name = group.members.find((m) => m.id === personId)?.name ?? "";
-			const owes = formatCurrency(amount, group.currency);
-			const upi = group.currency.code === "INR" && me?.upiId ? { id: me.upiId, amount } : undefined;
-			const result = await sendViaWhatsApp(oweMessage(name, `I added ${group.name} on SplitBiller`, owes, groupUrl(link, personId, true), upi));
-			if (result !== "failed") setSent((prev) => ({ ...prev, [personId]: result === "copied" ? "copied" : "sent" }));
+			const result = await sendViaWhatsApp(message(await shareLink()));
+			if (result !== "failed") setSent((prev) => ({ ...prev, [key]: result === "copied" ? "copied" : "sent" }));
 		} catch (err) {
 			trackError(err, { source: "invite_nudge_send" });
 		}
 	};
+
+	// The group's link opens on settle up, where each picks who they are; the message uses shared names, not nicknames.
+	const sendToGroup = () =>
+		send(GROUP, (link) =>
+			groupOweMessage(
+				about,
+				owed.map((s) => ({ name: sharedName(s.from), owed: formatCurrency(s.amount, group.currency) })),
+				groupUrl(link, undefined, true),
+				upiFor(Math.max(...owed.map((s) => s.amount)))
+			)
+		);
+
+	// Their own link opens the group as them, on what they owe.
+	const sendToPerson = (personId: string, amount: number) =>
+		send(personId, (link) =>
+			oweMessage(sharedName(personId), about, formatCurrency(amount, group.currency), groupUrl(link, personId, true), upiFor(amount))
+		);
+
+	const sendLabel = (key: string, label: string) => (sent[key] === "copied" ? "Copy again" : sent[key] ? "Send again" : label);
 
 	if (!visible) return null;
 
@@ -98,11 +120,17 @@ export const InviteNudge = ({ group, shareLink, onInvite }: InviteNudgeProps) =>
 			</h2>
 			<p className="mt-0.5 pr-6 text-sm text-ink-muted">
 				{owed.length
-					? "Each gets a private link to the group to see it and pay you by UPI. End-to-end encrypted."
+					? `One message to your group chat. Everyone taps the link, picks their name and ${group.currency.code === "INR" ? "pays you by UPI" : "settles up with you"}. End-to-end encrypted.`
 					: "Send the group one link. Everyone sees what they owe and adds expenses from their own phone. End-to-end encrypted."}
 			</p>
 			{owed.length ? (
-				<ul className="mt-3 divide-y divide-line">
+				<>
+				<button type="button" onClick={sendToGroup} className="btn-primary mt-3 w-full">
+					{sent[GROUP] ? <Check className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
+					{sendLabel(GROUP, "Send to the group chat")}
+				</button>
+				<p className="mt-4 text-xs font-medium text-ink-muted">Or send each person their own link</p>
+				<ul className="mt-1 divide-y divide-line">
 					{owed.map((s) => {
 						const person = names[s.from];
 						const done = sent[s.from];
@@ -116,16 +144,17 @@ export const InviteNudge = ({ group, shareLink, onInvite }: InviteNudgeProps) =>
 								</p>
 								<button
 									type="button"
-									onClick={() => send(s.from, s.amount)}
-									className={done ? "btn-ghost shrink-0 !py-1.5" : "btn-primary shrink-0 !py-1.5"}
+									onClick={() => sendToPerson(s.from, s.amount)}
+									className={`btn-ghost shrink-0 ${done ? "" : "!text-brand-700"}`}
 								>
 									{done ? <Check className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
-									{done === "copied" ? "Copy again" : done ? "Send again" : "Send"}
+									{sendLabel(s.from, "Send")}
 								</button>
 							</li>
 						);
 					})}
 				</ul>
+				</>
 			) : (
 				<button
 					type="button"
@@ -133,7 +162,7 @@ export const InviteNudge = ({ group, shareLink, onInvite }: InviteNudgeProps) =>
 						track("invite_nudge_clicked");
 						onInvite();
 					}}
-					className="btn-primary mt-3 !py-2"
+					className="btn-primary mt-3"
 				>
 					<Link2 className="h-4 w-4" />
 					Invite with a link
