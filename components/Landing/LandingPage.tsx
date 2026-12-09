@@ -10,6 +10,8 @@ import { UpiQr } from "@/components/Settlements/UpiQr";
 import { ALL_TOOL_SLUGS } from "@/content/tools";
 import { SPLIT_TTL_DAYS } from "@/utils/splitCloud";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { faqPageLd } from "@/lib/jsonLd";
 
 // Bills get split at the table, on a phone; desktop visitors scan to continue there.
 const PHONE_APP_URL = `${SITE_URL}/dashboard?utm_source=desktop_qr`;
@@ -23,11 +25,11 @@ const PROMISES = [
 const FAQS = [
 	{
 		q: "How do I split expenses among friends?",
-		a: "Add everyone involved, enter who paid, select participants, and SplitBiller shows who owes whom.",
+		a: "Open SplitBiller, add everyone in the group, then add each expense with who paid and who shared it. SplitBiller works out who owes whom in the fewest payments, and in rupee groups each person pays back by UPI with the amount already filled in.",
 	},
 	{
 		q: "Can I split expenses without creating an account?",
-		a: "Yes. SplitBiller works without login or signup.",
+		a: "Yes. SplitBiller needs no login, signup or app download, for you or your friends. Your groups are saved on your phone, and a group you share opens from the link alone.",
 	},
 	{
 		q: "Is this better than Splitwise?",
@@ -35,7 +37,7 @@ const FAQS = [
 	},
 	{
 		q: "Can I use this on mobile?",
-		a: "Yes. It works in any browser, on any phone.",
+		a: "Yes. SplitBiller works in any browser on Android or iPhone, and you can add it to your home screen to open it like an app.",
 	},
 	{
 		q: "Does it support different currencies?",
@@ -123,6 +125,7 @@ export const LandingPage = () => {
 			</section>
 
 			{/* FAQ */}
+			<JsonLd data={faqPageLd(FAQS)} />
 			<section id="faq" className="scroll-mt-16 border-t border-line bg-surface px-4 sm:px-6 py-16 sm:py-20">
 				<div className="mx-auto max-w-3xl">
 					<SectionHeading>Frequently asked questions</SectionHeading>
