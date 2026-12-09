@@ -1,7 +1,7 @@
 import { Person } from "@/types";
 import { Group } from "@/types";
 import { newId } from "@/utils/ids";
-import { bringBack, removeMember } from "@/utils/members";
+import { bringBack, claimMember as claim, removeMember } from "@/utils/members";
 import { cleanText } from "@/utils/text";
 
 export const useGroupMembers = (
@@ -67,6 +67,9 @@ export const useGroupMembers = (
 
   const bringBackMember = (personId: string): void => updateCurrent((g) => bringBack(g, personId));
 
+  /** "This is me": you are this member; a duplicate of you is merged into them. See utils/members. */
+  const claimMember = (personId: string): void => updateCurrent((g) => claim(g, personId));
+
   return {
     addMember,
     updateMemberUpi,
@@ -75,5 +78,6 @@ export const useGroupMembers = (
     setNickname,
     deleteMember,
     bringBackMember,
+    claimMember,
   };
 };
