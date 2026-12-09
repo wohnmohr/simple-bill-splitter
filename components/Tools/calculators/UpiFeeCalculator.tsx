@@ -6,9 +6,10 @@ import { ArrowRight, Info } from "lucide-react";
 import { CURRENCIES } from "@/constants";
 import { formatCurrency } from "@/utils/formatting";
 import {
-	MDR_EFFECTIVE_DATE,
 	MDR_FREE_LIMIT,
 	MDR_RULES,
+	MDR_SOURCE,
+	MDR_STATUS,
 	MerchantType,
 	SMALL_MERCHANT_MONTHLY_LIMIT,
 	upiMdr,
@@ -51,9 +52,12 @@ const Disclaimer = () => (
 	<p className="flex items-start gap-2 text-xs text-ink-muted">
 		<Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
 		<span>
-			Based on the NPCI MDR framework effective {MDR_EFFECTIVE_DATE}, as publicly
-			reported. Excludes GST and provider charges. Rules can change — confirm
-			with NPCI or your bank/payment provider.
+			Based on{" "}
+			<a href={MDR_SOURCE.url} target="_blank" rel="noopener noreferrer" className="underline">
+				NPCI’s MDR FAQs
+			</a>
+			. {MDR_STATUS} Excludes GST and provider charges. Rules can change, so confirm with
+			NPCI or your bank or payment provider.
 		</span>
 	</p>
 );

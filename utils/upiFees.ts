@@ -1,11 +1,17 @@
 /**
- * UPI merchant discount rate (MDR) on person-to-merchant payments, per the
- * NPCI framework effective 15 October 2026 as publicly reported. It is a
- * merchant-side fee: customers and person-to-person transfers pay nothing.
- * Excludes GST and any payment-provider charges. Update here if NPCI revises it.
+ * UPI merchant discount rate (MDR) on person-to-merchant payments, per NPCI's
+ * MDR FAQs (MDR_SOURCE). It is a merchant-side fee: customers and
+ * person-to-person transfers pay nothing. Excludes GST and any payment-provider
+ * charges. Update here, and the UPI pages in content/tools.ts, if NPCI revises it.
  */
 
-export const MDR_EFFECTIVE_DATE = "15 October 2026";
+/** NPCI's own FAQs on the framework, updated 15 October 2026. */
+export const MDR_SOURCE = {
+	label: "NPCI: FAQs on MDR on select UPI (P2M) transactions, updated 15 October 2026",
+	url: "https://www.npci.org.in/uploads/FA_Qs_Merchant_Discount_Rate_MDR_on_Select_UPI_P2_M_Transactions_Updated_15_October_2026_a1f433513f.pdf",
+};
+/** Planned for 15 October 2026; NPCI postponed it to a date after Diwali that it hasn't announced yet. */
+export const MDR_STATUS = "Not in force yet: NPCI postponed the 15 October 2026 start to a date still to be announced.";
 /** Payments up to and including this amount carry no MDR. */
 export const MDR_FREE_LIMIT = 2000;
 /** Merchants receiving up to this much per month over UPI pay no MDR. */
@@ -26,7 +32,7 @@ type MdrRule = {
 export const MDR_RULES: Record<MerchantType, MdrRule> = {
 	standard: { label: "Most merchants (shops, restaurants, online)", rate: 0.4, cap: 300 },
 	essential: {
-		label: "Railways, telecom, insurance, fuel, utilities, agri inputs",
+		label: "Railways, telecom, insurance, fuel, utilities and other notified sectors",
 		flat: 5,
 	},
 	capital_markets: { label: "Mutual funds, securities & stockbrokers", rate: 0.02, cap: 300 },

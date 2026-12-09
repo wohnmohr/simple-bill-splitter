@@ -504,6 +504,34 @@ function readPiece(text: string, names: Names, listOpen: boolean, now: number, i
 		}
 	});
 
+	// "Priya and Rahul each had 25": the same amount for everyone named before "each". Inside an
+	// expense that's each one's share; on its own it's per head ("Asha and Ben each paid 300").
+	toks.forEach((t, i) => {
+		if (!EACH_WORDS.has(t.low) || t.used) return;
+		let m = i + 1;
+		while (toks[m] && toks[m].role !== "money" && (SHARE_LINKS.has(toks[m].low) || isVerb(toks[m]) || MONEY_WORDS.has(toks[m].low))) m++;
+		const money = toks[m];
+		if (money?.role !== "money") return;
+		const probe = { known: new Map(names.known) };
+		const who: Tok[] = [];
+		for (let j = i - 1; j >= 0 && !toks[j].used; j--) {
+			if (toks[j].low === "and" || toks[j].low === "&") continue;
+			const n = nameOf(toks[j], probe, "strict");
+			if (!n || n === PAYER) break;
+			who.unshift(toks[j]);
+		}
+		if (!who.length) return;
+		toks.slice(toks.indexOf(who[0]), m).forEach(use);
+		const people = who.map((w) => nameOf(w, names, "strict")!);
+		if (inExpense) {
+			money.role = undefined; // read here, so it's neither the total nor another share
+			bit.shares.push(...people.map((name) => ({ name, value: money.value!, pct: false })));
+		} else {
+			bit.perHead = true;
+			bit.lists.push({ kind: "implicit", names: people });
+		}
+	});
+
 	// "my share 2500", "Pranav pays 1100": an amount right after a name and a linking word is a share, not the total.
 	const shareAt = (i: number, linkedOnly = false) => {
 		let j = i - 1;
@@ -798,8 +826,18 @@ function pieces(text: string, names: Names, now: number): string[] {
 			out.splice(i-- + 1, 1);
 		}
 	}
+	// "Priya and Rahul each had 25": the names that share an "each" stay together.
+	for (let i = out.length - 2; i >= 0; i--) {
+		if (EACH_RUN.test(out[i + 1].text) && readPiece(out[i].text, known(), true, now).namesOnly) {
+			out[i].text += out[i + 1].sep + out[i + 1].text;
+			out.splice(i + 1, 1);
+		}
+	}
 	return out.map((p) => p.text);
 }
+
+/** Names, then "each": "Rahul each had 25", "Priya and Rahul each 25". */
+const EACH_RUN = /^(?:[\p{L}\p{M}]+\s+(?:and|&)\s+)*[\p{L}\p{M}]+\s+(?:each|apiece)\b/iu;
 
 /** Copies what a piece says onto the expense it belongs to. */
 function absorb(e: Building, b: Bit) {
@@ -848,7 +886,17 @@ export function parseQuickAdd(input: string, memberNames: string[] = [], now = D
 	let trailing: Bit[] = [];
 	let open: ListKind | undefined;
 
+	const draft = (drafts: QuickExpense[]): QuickDraft => {
+		if (groupName) drafts.forEach((d) => (d.description ||= groupName!));
+		// "€50 and taxi £20": two currencies, so neither amount can be taken as the group's.
+		const currencies = new Set(tokenize(text).flatMap((t) => CURRENCY_WORDS[t.low] ?? []));
+		if (currencies.size > 1) drafts.forEach((d) => d.unsure.includes("amount") || d.unsure.push("amount"));
+		return { groupName, ...(currencies.size === 1 ? { currency: [...currencies][0] } : {}), expenses: drafts };
+	};
+
 	const parts = pieces(text, names, now);
+	const bill = itemised(parts, names, now);
+	if (bill) return draft([bill]);
 	/** "880 for Lalit": the one person a piece is for. */
 	const soleFor = (b: Bit) => (!b.description && b.lists.length === 1 && b.lists[0].kind === "for" && b.lists[0].names.length === 1 ? b.lists[0].names[0] : undefined);
 	/** "Dinner 4200, Prateek 2200 and Ira 2000": name-and-amount pieces from here on that add up to what's left. */
@@ -930,12 +978,34 @@ export function parseQuickAdd(input: string, memberNames: string[] = [], now = D
 	}
 
 	const anyMonthly = expenses.some((e) => e.monthly);
-	const drafts = expenses.map((e) => finish(e, anyMonthly));
-	if (groupName) drafts.forEach((d) => (d.description ||= groupName!));
-	// "€50 and taxi £20": two currencies, so neither amount can be taken as the group's.
-	const currencies = new Set(tokenize(text).flatMap((t) => CURRENCY_WORDS[t.low] ?? []));
-	if (currencies.size > 1) drafts.forEach((d) => d.unsure.includes("amount") || d.unsure.push("amount"));
-	return { groupName, ...(currencies.size === 1 ? { currency: [...currencies][0] } : {}), expenses: drafts };
+	return draft(expenses.map((e) => finish(e, anyMonthly)));
+}
+
+/**
+ * "Adam 60, Priya and Rahul each had 25, Adam paid": one bill written as what
+ * each person had, then who paid for all of it. The total is what they had.
+ * Anything else in the text (a description, a list, a ratio) means it isn't one.
+ */
+function itemised(parts: string[], names: Names, now: number): QuickExpense | undefined {
+	const probe = { known: new Map(names.known) };
+	const weights: Record<string, number> = {};
+	let payer: string | undefined;
+	for (const part of parts) {
+		const b = readPiece(part, probe, false, now, true);
+		const shares = [...b.shares, ...(b.amount !== undefined && b.lead ? [{ name: b.lead, value: b.amount, pct: false }] : [])];
+		const plain = !b.description && !b.lists.length && !b.namesOnly && !b.everyone && !b.ways && !b.ratio && !b.perHead && !b.equal && !b.unequal && !b.monthly && !b.otherRepeat && !b.date;
+		const paid = b.payer ?? (b.iPaid ? ME : undefined);
+		if (!plain || (b.amount !== undefined && !b.lead) || shares.some((s) => s.pct || s.name === PAYER)) return undefined;
+		if (paid) {
+			if (payer || shares.length) return undefined;
+			payer = paid;
+		}
+		for (const s of shares) weights[s.name] = (weights[s.name] ?? 0) + s.value;
+	}
+	const participants = Object.keys(weights);
+	if (!payer || participants.length < 2) return undefined;
+	const amount = round2(Object.values(weights).reduce((s, v) => s + v, 0));
+	return { description: "", amount, payer, participants, split: { method: "exact", weights }, monthly: false, unsure: [] };
 }
 
 /** Turns what was gathered for one expense into a QuickExpense, noting what was assumed. */
@@ -1013,12 +1083,21 @@ export type QuickResolvedExpense = {
 	splitMethod: SplitMethod;
 	/** Percentages or exact amounts for every participant, by key; absent when equal. */
 	weights?: Record<string, number>;
+	/** Whose share the text didn't state, so it was worked out from what was left. */
+	guessed?: string[];
 	monthly: boolean;
 	date?: number;
 	unsure: QuickField[];
 };
 
-export type QuickResolved = { groupName?: string; currency?: string; people: QuickPerson[]; expenses: QuickResolvedExpense[] };
+export type QuickResolved = {
+	groupName?: string;
+	currency?: string;
+	people: QuickPerson[];
+	expenses: QuickResolvedExpense[];
+	/** The text never said who's typing, only that it's for everyone: ask which of the people named they are. */
+	askMe?: boolean;
+};
 
 /** Key of the person typing when the group doesn't know who that is yet. */
 export const NEW_ME = "new:me";
@@ -1061,7 +1140,12 @@ export function resolveQuickAdd(draft: QuickDraft, members: Person[], meId?: str
 		if (Array.isArray(e.participants)) e.participants.forEach(keyOf);
 		if (e.split.method !== "equally") Object.keys(e.split.weights).forEach(keyOf);
 	}
-	// In a new group, the person typing is almost always part of it.
+	// In a new group, the person typing is almost always part of it, and when the text never
+	// says "I" or "me", most likely one of the people it names.
+	const saysMe = draft.expenses.some(
+		(e) => (e.payer === ME && !e.unsure.includes("payer")) || (Array.isArray(e.participants) && e.participants.includes(ME)) || (e.split.method !== "equally" && ME in e.split.weights),
+	);
+	const askMe = !members.length && !saysMe && people.length > 0 && draft.expenses.some((e) => e.participants === "everyone");
 	if (!members.length && draft.expenses.some((e) => !Array.isArray(e.participants))) keyOf(ME);
 
 	const expenses = draft.expenses.map((e): QuickResolvedExpense => {
@@ -1088,6 +1172,7 @@ export function resolveQuickAdd(draft: QuickDraft, members: Person[], meId?: str
 		}
 
 		let weights: Record<string, number> | undefined;
+		let guessed: string[] | undefined;
 		if (e.split.method !== "equally") {
 			const total = e.split.method === "percentage" ? 100 : e.amount;
 			const given = Object.fromEntries(Object.entries(e.split.weights).map(([n, v]) => [keyOf(n), v]));
@@ -1096,8 +1181,8 @@ export function resolveQuickAdd(draft: QuickDraft, members: Person[], meId?: str
 			weights = { ...given };
 			// Whatever nobody stated is shared equally by the others, the last taking the rounding so it adds up.
 			rest.forEach((k, i) => (weights![k] = round2(i < rest.length - 1 ? left / rest.length : left - round2(left / rest.length) * i)));
-			if (Math.abs(left) > 0.01 && !rest.length) unsure.add("split");
-			if (left < -0.01) unsure.add("split");
+			if (rest.length) guessed = rest;
+			if (rest.length || Math.abs(left) > 0.01) unsure.add("split");
 		}
 
 		return {
@@ -1107,11 +1192,39 @@ export function resolveQuickAdd(draft: QuickDraft, members: Person[], meId?: str
 			participants,
 			splitMethod: e.split.method,
 			weights,
+			...(guessed ? { guessed } : {}),
 			monthly: e.monthly,
 			date: e.date,
 			unsure: [...unsure],
 		};
 	});
 
-	return { groupName: draft.groupName, ...(members.length || !draft.currency ? {} : { currency: draft.currency }), people, expenses };
+	return {
+		groupName: draft.groupName,
+		...(members.length || !draft.currency ? {} : { currency: draft.currency }),
+		people,
+		expenses,
+		...(askMe ? { askMe } : {}),
+	};
+}
+
+/**
+ * "That's me": the person typing is `key`, someone already in the preview. Every
+ * place the unnamed "you" stood moves to them, and the unnamed "you" goes.
+ */
+export function claimMe(quick: QuickResolved, key: string): QuickResolved {
+	const meKey = quick.people.find((p) => p.isMe)?.key;
+	const swap = (k: string) => (k === meKey ? key : k);
+	const { askMe: _asked, ...rest } = quick;
+	return {
+		...rest,
+		people: quick.people.filter((p) => p.key !== meKey).map((p) => (p.key === key ? { ...p, isMe: true } : p)),
+		expenses: quick.expenses.map((e) => ({
+			...e,
+			paidBy: swap(e.paidBy),
+			participants: [...new Set(e.participants.map(swap))],
+			weights: e.weights && Object.entries(e.weights).reduce<Record<string, number>>((w, [k, v]) => ({ ...w, [swap(k)]: (w[swap(k)] ?? 0) + v }), {}),
+			...(e.guessed ? { guessed: [...new Set(e.guessed.map(swap))] } : {}),
+		})),
+	};
 }

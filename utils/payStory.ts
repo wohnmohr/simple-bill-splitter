@@ -59,6 +59,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "What if someone ordered more than the others?", a: "This page splits evenly. For unequal shares, work out each amount with the unequal bill splitter, then leave the headcount empty so each friend enters their own amount." },
 			{ q: "Do my friends need the app?", a: "No. They open the link and pay with any UPI app. Nothing to install or sign up for." },
+			{ q: "How do I split a restaurant bill with GST and service charge?", a: "Enter the final amount on the bill, including GST, service charge and any tip, and the number of people. Each share is the total divided by the headcount, rounded up to the next rupee so the person who paid is never left short." },
+			{ q: "How do I know who has paid me back?", a: "After paying, each friend taps “I’ve paid” and adds their first name. The link shows who has marked themselves paid and how much is still left, so you don’t have to chase anyone in the group chat." },
 		],
 	},
 	{
@@ -85,6 +87,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Can I split rent unevenly?", a: "Yes. Leave the headcount empty. Each flatmate then enters the amount you agreed for their room." },
 			{ q: "Is there a limit per UPI payment?", a: "Limits depend on each person’s bank and app. If a payment fails, ask them to pay in two parts." },
+			{ q: "Whose UPI ID should the rent link use?", a: "The flatmate who pays the landlord. Everyone’s share goes straight to their UPI app, and they pay the full rent on. The money never passes through SplitBiller." },
+			{ q: "How do we handle the security deposit?", a: "Make a separate link titled “Deposit” so it doesn’t mix with monthly rent, and split it the same way you split the rent." },
 		],
 	},
 	{
@@ -111,6 +115,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Does it work for quick-commerce orders?", a: "Yes. Enter the final order total, including fees, and the number of people sharing." },
 			{ q: "What if someone only used a few items?", a: "Leave the headcount empty and let people enter what they owe, or split by item with the unequal splitter first." },
+			{ q: "How do flatmates split a monthly grocery stock-up?", a: "Add up the month’s receipts, enter the total and the number of people, and send one link. Each flatmate pays their share by UPI to whoever paid the shop." },
+			{ q: "Should personal items go in the shared total?", a: "No. Keep shared staples like rice, oil and cleaning supplies in the split, and let people pay for their own snacks or personal items separately." },
 		],
 	},
 	{
@@ -137,6 +143,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "What about AC use in one room?", a: "Work out the extra with the electricity splitter, or leave the headcount empty and ask each person to enter their own amount." },
 			{ q: "Can I reuse this next month?", a: "Create a new link each month. It takes under a minute and the title stays the same." },
+			{ q: "Should roommates split the electricity bill equally?", a: "Equal is simplest when everyone uses about the same. If one room runs an AC or heater much more, work out fair shares by usage with the electricity bill splitter, then leave the headcount empty so each person pays their own amount." },
+			{ q: "What if our board bills every two months?", a: "Some electricity boards bill every two months. Enter the full bill and split it as usual, or make two monthly links at half the amount if that is easier on everyone’s budget." },
 		],
 	},
 	{
@@ -163,6 +171,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Can I combine several bills?", a: "Yes. Add them up and enter one total. Mention what’s included in the title." },
 			{ q: "What if someone moves out mid-month?", a: "Change the headcount before you create the link, or leave it empty and set amounts by hand." },
+			{ q: "Should someone who works from home pay more for Wi-Fi?", a: "Only if your group agrees to it. Most flats split internet equally because everyone uses it. If you agree on different amounts, leave the headcount empty and each person enters theirs." },
+			{ q: "How do we split the router or installation fee?", a: "Make a one-time link for setup costs, separate from the monthly plan, so nobody pays it twice. Someone moving out later can be paid back their part by whoever replaces them." },
 		],
 	},
 	{
@@ -189,6 +199,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Why is each share rounded up?", a: "Dividing by the headcount rarely gives whole rupees. Rounding up means the total collected covers the cost." },
 			{ q: "Can I run this monthly?", a: "Yes. Make a fresh link each billing cycle with the same title." },
+			{ q: "Which subscriptions work best for splitting?", a: "Family and group plans that allow several members or screens, such as family music plans or multi-screen video plans. Check the plan’s own rules on who can share it." },
+			{ q: "Can I collect a yearly plan in one go?", a: "Yes. Enter the annual price and the number of people. Annual plans usually cost less per month, and everyone pays their share once instead of every month." },
 		],
 	},
 	{
@@ -215,6 +227,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "What if people get off at different stops?", a: "Leave the headcount empty and ask each rider to enter what they owe." },
 			{ q: "Does this work for fuel too?", a: "Yes. Enter the fuel cost as the total and the number of people sharing." },
+			{ q: "How do we split surge pricing and tolls?", a: "Enter the final fare the app charged, including surge, tolls and waiting charges, so everyone shares the real cost. Add any parking or tolls paid in cash to the total before you make the link." },
+			{ q: "Who should create the link?", a: "Whoever paid the driver or the app. The link uses their UPI ID, so everyone’s share goes straight back to them." },
 		],
 	},
 	{
@@ -241,6 +255,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Is there a payment cap?", a: "Each bank and UPI app sets its own daily limit. Ask friends to pay in parts if a large amount fails." },
 			{ q: "How do I settle costs during the trip?", a: "Use the trip expense splitter. It tracks who paid what and shows the fewest payments to settle." },
+			{ q: "Should we collect trip money before we leave?", a: "For bookings like hotels, tickets or a rented car, yes: one person books, then sends a link for each person’s share. For spending during the trip, add expenses to a group instead and settle up once at the end." },
+			{ q: "How do we split a hotel when people share rooms differently?", a: "Work out each person’s room cost first, then leave the headcount empty so everyone enters their own amount." },
 		],
 	},
 	{
@@ -267,6 +283,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "What if a player drops out?", a: "Change the headcount and create a new link. Shares recalculate instantly." },
 			{ q: "Can the same group reuse it weekly?", a: "Yes. Create a new link each booking." },
+			{ q: "How do players split a turf or court booking?", a: "Enter the slot price and the number of players. Each player pays their share by UPI to whoever booked the slot, and the link shows who has paid before the game." },
+			{ q: "What about extra costs like balls or bibs?", a: "Add them to the slot price before you make the link, or make a separate link if only some players want them." },
 		],
 	},
 	{
@@ -293,6 +311,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Is this suitable for work?", a: "Yes. Nobody needs an account, and the split is end-to-end encrypted: it’s locked in your browser before it’s saved, and only people with the link can read it." },
 			{ q: "What if a few people didn’t eat?", a: "Count only the people eating in the headcount." },
+			{ q: "How do I collect money for a team lunch?", a: "Enter the bill total and the number of people who ate, then share the link in the team chat. Everyone pays their share by UPI straight to whoever paid the restaurant." },
+			{ q: "Can I use it for an office tea or snacks fund?", a: "Yes. Leave the headcount empty so each person chips in what they agreed, and make a fresh link each month." },
 		],
 	},
 	{
@@ -318,6 +338,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Can people give different amounts?", a: "Yes. With no headcount set, each person enters whatever they want to give." },
 			{ q: "Will the recipient see it?", a: "Only if you send them the link. Share it only with the group." },
+			{ q: "How do I set a target for a group gift?", a: "Enter the gift price as the total. With a headcount, everyone pays an equal share; without one, people give what they can and the progress bar shows how close you are to the goal." },
+			{ q: "Can I collect for a farewell or birthday at work?", a: "Yes. Share the link privately with colleagues, not in a chat the person can see, and close it once you reach the goal." },
 		],
 	},
 	{
@@ -343,6 +365,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Can guests pay different amounts?", a: "Yes. Leave the headcount empty and each guest picks their own amount." },
 			{ q: "Can I see who paid?", a: "Yes. Guests tap “I’ve paid” and enter their first name. Share the updated link to show everyone." },
+			{ q: "How do we split party costs when some people didn’t drink?", a: "Split shared costs like the venue and food evenly with one link, and make a second link for drinks, shared only by the people who had them." },
+			{ q: "Should the host pay a share too?", a: "Usually yes, if the party is shared rather than a treat. Count the host in the headcount so the cost per person is fair." },
 		],
 	},
 	{
@@ -368,6 +392,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Does it track who gave how much?", a: "Anyone can record their payment with their first name, and the organiser can see it in the updated link." },
 			{ q: "Is it safe to share?", a: "Only share with people you know. The link contains your UPI ID, so treat it like giving out your payment details." },
+			{ q: "What is a group shagun?", a: "Shagun is the cash gift given at weddings and festivals, often in amounts ending in 1 such as ₹501 or ₹1,101. A group shagun pools money from friends, family or colleagues into one gift." },
+			{ q: "Can we keep the ₹1 tradition?", a: "Yes. Set the total so it ends in 1, or leave the headcount empty and let each person enter their own amount, such as ₹501." },
 		],
 	},
 	{
@@ -392,6 +418,8 @@ export const TEMPLATES: SplitTemplate[] = [
 		faqs: [
 			{ q: "Does money pass through SplitBiller?", a: "No. Payments go straight from your friends’ UPI app to yours. SplitBiller only builds the link." },
 			{ q: "Where is the split stored?", a: "In the cloud, end-to-end encrypted. It’s locked in your browser before upload and the key stays in your link, so SplitBiller can’t read it. That’s also how payments update live for everyone. Splits are deleted automatically 30 days after they’re made." },
+			{ q: "What can I collect money for with a split link?", a: "Anything a group pays for together: a society fund, a club fee, a puja collection, a shared purchase or a class contribution. Set a title, an amount and how many people, then share one link." },
+			{ q: "How is this different from sharing my UPI QR code?", a: "A QR code only receives money. A split link also tells each person exactly how much to pay, opens their UPI app with the amount filled in, and shows who has paid." },
 		],
 	},
 ];

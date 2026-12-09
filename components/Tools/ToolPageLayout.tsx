@@ -5,45 +5,27 @@ import { ToolCalculator } from "@/components/Tools/ToolCalculator";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { LogoMark } from "@/components/UI/LogoMark";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { breadcrumbLd, faqPageLd } from "@/lib/jsonLd";
 
-export function ToolJsonLd({ config }: { config: ToolPageConfig }) {
-	const faqLd = {
-		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		mainEntity: config.faqs.map((f) => ({
-			"@type": "Question",
-			name: f.q,
-			acceptedAnswer: {
-				"@type": "Answer",
-				text: f.a,
-			},
-		})),
-	};
-	const appLd = {
-		"@context": "https://schema.org",
-		"@type": "WebApplication",
-		name: `SplitBiller — ${config.title}`,
-		url: `${SITE_URL}/${config.slug}`,
-		applicationCategory: config.schemaCategory ?? "FinanceApplication",
-		operatingSystem: "Any",
-		offers: {
-			"@type": "Offer",
-			price: "0",
-			priceCurrency: "INR",
-		},
-		description: config.metaDescription,
-	};
-
+function ToolJsonLd({ config }: { config: ToolPageConfig }) {
+	const path = `/${config.slug}`;
 	return (
 		<>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+			<JsonLd data={faqPageLd(config.faqs)} />
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "WebApplication",
+					name: `SplitBiller — ${config.title}`,
+					url: `${SITE_URL}${path}`,
+					applicationCategory: config.schemaCategory ?? "FinanceApplication",
+					operatingSystem: "Any",
+					offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+					description: config.metaDescription,
+				}}
 			/>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
-			/>
+			<JsonLd data={breadcrumbLd([["Home", "/"], ["Tools", "/tools"], [config.title, path]])} />
 		</>
 	);
 }
@@ -148,6 +130,23 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 								)}
 							</div>
 						))}
+					</div>
+				</section>
+			)}
+
+			{config.sources && (
+				<section className="px-4 sm:px-6 pb-10">
+					<div className="max-w-3xl mx-auto">
+						<h2 className="text-sm font-semibold text-ink">Sources</h2>
+						<ul className="mt-2 space-y-1 text-sm text-ink-muted">
+							{config.sources.map((s) => (
+								<li key={s.url}>
+									<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-700">
+										{s.label}
+									</a>
+								</li>
+							))}
+						</ul>
 					</div>
 				</section>
 			)}

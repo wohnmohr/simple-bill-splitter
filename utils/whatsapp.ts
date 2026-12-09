@@ -41,3 +41,19 @@ export const oweMessage = (name: string, about: string, owed: string, url: strin
 	]
 		.filter(Boolean)
 		.join("\n");
+
+/**
+ * One message for the group chat: "<about>:", who owes you what, your UPI ID
+ * if known, then the group's link, where each person picks who they are.
+ * `upi.amount` is the biggest share, for the pay-in-app tip.
+ */
+export const groupOweMessage = (about: string, owes: { name: string; owed: string }[], url: string, upi?: { id: string; amount: number }) =>
+	[
+		`${about}:`,
+		...owes.map((o) => `${o.name} owes me ${o.owed}`),
+		upi ? `UPI: ${upi.id}` : "",
+		upi && overUpiLinkLimit(upi.amount) ? UPI_LIMIT_TIP : "",
+		`See it and pay here: ${url}`,
+	]
+		.filter(Boolean)
+		.join("\n");
