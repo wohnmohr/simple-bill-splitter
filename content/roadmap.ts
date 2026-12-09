@@ -46,7 +46,11 @@ export const LATER: PlannedItem[] = [
 export const SHIPPED: { month: string; items: ShippedItem[] }[] = [
 	{
 		month: "December 2026",
-		items: [{ title: "See a bill typed as one sentence turn into a group, right on the home page", href: "/" }],
+		items: [
+			{ title: "Send the first split to your group chat in one tap", href: "/dashboard" },
+			{ title: "Typed bills understand “each had 25” and ask which one is you", href: "/" },
+			{ title: "See a bill typed as one sentence turn into a group, right on the home page", href: "/" },
+		],
 	},
 	{
 		month: "November 2026",
