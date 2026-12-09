@@ -1,3 +1,5 @@
+import { MDR_SOURCE } from "@/utils/upiFees";
+
 export type ToolSlug =
 	| "restaurant-bill-splitter"
 	| "trip-expense-splitter"
@@ -67,6 +69,8 @@ export type ToolPageConfig = {
 	schemaCategory?: "FinanceApplication" | "UtilitiesApplication" | "TravelApplication" | "LifestyleApplication";
 	/** Shown under the headline on pages whose facts can change, e.g. "October 2026". */
 	updated?: string;
+	/** Primary sources for the page's facts, listed under the guide so readers and AI answers can check them. */
+	sources?: { label: string; url: string }[];
 	/** Replaces the default "share links encrypt…" line under the headline. */
 	privacyNote?: string;
 	/** Replaces the default "Need more than a quick calc?" block. */
@@ -611,14 +615,14 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		slug: "upi-charges-above-2000",
 		calculator: "upi-fee-customer",
 		title: "UPI Charges Above ₹2,000",
-		metaTitle: "UPI Charges Above ₹2,000 — Do You Pay? (15 Oct 2026 MDR Explained)",
+		metaTitle: "UPI Charges Above ₹2,000 — Do You Pay? The 0.4% MDR Explained",
 		metaDescription:
-			"From 15 Oct 2026 a 0.4% MDR applies to some merchant UPI payments above ₹2,000 — charged to the merchant, not you. See who pays what with examples, and split bills with friends free.",
+			"NPCI’s 0.4% MDR on some merchant UPI payments above ₹2,000 is postponed, and when it starts the merchant pays, not you. See who pays what, with examples.",
 		headline: "Do you pay UPI charges above ₹2,000?",
 		subhead:
 			"Short answer: no. The new fee is charged to merchants — you still pay only the listed price.",
 		intro: [
-			"From 15 October 2026, NPCI’s merchant discount rate (MDR) framework applies a 0.4% fee, capped at ₹300, to certain person-to-merchant (P2M) UPI payments above ₹2,000. The fee sits on the merchant’s side, so as a customer you still pay only the price shown.",
+			"NPCI’s merchant discount rate (MDR) framework puts a 0.4% fee, capped at ₹300, on certain person-to-merchant (P2M) UPI payments above ₹2,000. It was due to start on 15 October 2026, but NPCI postponed it to a date after Diwali that it has not announced yet, so no MDR applies today. When it starts, the fee sits on the merchant’s side: NPCI says merchants cannot pass it on, so as a customer you still pay only the price shown.",
 			"Paying friends is unaffected. Person-to-person (P2P) UPI transfers stay free at any amount — including splitting a dinner or trip bill by sending your share to whoever paid. Use the checker below to see who bears what, then split your next bill free.",
 		],
 		howTo: [
@@ -639,7 +643,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{
 				heading: "Who pays what, with examples",
 				body: [
-					"In every case below, you pay the listed price and nothing more. The fee column is what the merchant’s side bears, as reported for the framework.",
+					"In every case below, you pay the listed price and nothing more. The fee column is what the merchant’s side will bear once the framework starts, per NPCI’s FAQs.",
 				],
 				table: {
 					head: ["Payment", "Fee", "Who pays it"],
@@ -657,7 +661,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{
 				heading: "If a shop asks you to pay extra",
 				body: [
-					"The framework is reported as a merchant-side cost that isn’t meant to be added to your bill, and UPI stays free for consumers. If a shop adds a “UPI charge” on top of the listed price, you can ask them to remove it, pay another way, or raise it through the help section of your UPI app or bank.",
+					"NPCI’s FAQs say UPI stays free for consumers and merchants cannot pass the MDR on to customers. If a shop adds a “UPI charge” on top of the listed price, you can ask them to remove it, pay another way, or raise it through the help section of your UPI app or bank.",
 				],
 			},
 			{
@@ -679,7 +683,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				q: "Which merchants pay, and how much?",
-				a: "As reported: 0.4% of the payment (capped at ₹300) for most merchants; a flat ₹5 for railways, telecom, insurance, fuel, utilities and agri inputs; and 0.02% (capped at ₹300) for capital-markets payments. Merchants receiving up to ₹1 lakh a month over UPI pay nothing.",
+				a: "Per NPCI’s FAQs: 0.4% of the payment (capped at ₹300) for most merchants; a flat ₹5 for railways, telecom, insurance, fuel, utilities and other notified sectors; and 0.02% (capped at ₹300) for capital-markets payments. Small merchants receiving up to ₹1 lakh a month through UPI QR pay nothing.",
 			},
 			{
 				q: "At what amount does the ₹300 cap kick in?",
@@ -695,11 +699,12 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				q: "When does it start, and could it change?",
-				a: "15 October 2026. Rules like this can be revised, so confirm the latest on npci.org.in or with your bank. This page is for general information, not financial advice.",
+				a: "Not yet. It was due on 15 October 2026, but NPCI postponed it to a date after Diwali that it will announce separately, and as of December 2026 no date has been set. Confirm the latest on npci.org.in or with your bank. This page is for general information, not financial advice.",
 			},
 		],
 		related: ["upi-mdr-calculator", "upi-payment-split-planner", "upi-bill-splitter", "restaurant-bill-splitter"],
-		updated: "October 2026",
+		sources: [MDR_SOURCE],
+		updated: "December 2026",
 		ctaLabel: "Split a bill & settle via UPI",
 	},
 	"upi-mdr-calculator": {
@@ -713,8 +718,8 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		subhead:
 			"See the fee on a UPI payment above ₹2,000, what you receive, and your monthly cost.",
 		intro: [
-			"NPCI’s MDR framework, effective 15 October 2026, charges merchants a fee on certain UPI payments above ₹2,000. For most merchants it is 0.4% of the payment, capped at ₹300 — the cap is reached at a ₹75,000 payment.",
-			"Enter an amount, choose your merchant type, and see the fee per payment, the effective rate, what lands in your account, and what it adds up to over a month. Small merchants receiving up to ₹1 lakh a month over UPI are exempt.",
+			"NPCI’s MDR framework will charge merchants a fee on certain UPI payments above ₹2,000. For most merchants it is 0.4% of the payment, capped at ₹300, and the cap is reached at a ₹75,000 payment. It was due on 15 October 2026 but NPCI postponed it to a date still to be announced, so use this to plan ahead.",
+			"Enter an amount, choose your merchant type, and see the fee per payment, the effective rate, what lands in your account, and what it adds up to over a month. Small merchants receiving up to ₹1 lakh a month through UPI QR are exempt.",
 		],
 		howTo: [
 			{
@@ -723,7 +728,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				title: "Choose your merchant type",
-				body: "Most merchants pay 0.4% (max ₹300). Railways, telecom, insurance, fuel, utilities and agri inputs pay a flat ₹5. Capital-markets payments pay 0.02% (max ₹300).",
+				body: "Most merchants pay 0.4% (max ₹300). Railways, telecom, insurance, fuel, utilities and other notified sectors pay a flat ₹5. Capital-markets payments pay 0.02% (max ₹300).",
 			},
 			{
 				title: "Check the monthly impact",
@@ -737,11 +742,11 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				q: "Who is exempt?",
-				a: "As reported, merchants receiving up to ₹1 lakh a month over UPI pay no MDR, and so do payments up to ₹2,000 and all person-to-person transfers. UPI AutoPay mandates are also reported as exempt.",
+				a: "Per NPCI’s FAQs, small merchants receiving up to ₹1 lakh a month through UPI QR pay no MDR, and neither do payments up to ₹2,000, person-to-person transfers or UPI AutoPay mandates.",
 			},
 			{
 				q: "Can I pass the MDR on to customers?",
-				a: "Reports on the framework say it is not meant to be passed on to customers as an extra charge. Check your payment provider’s terms and price the cost in instead.",
+				a: "No. NPCI’s FAQs say merchants cannot pass the MDR on to customers as an extra charge, so price the cost in instead.",
 			},
 			{
 				q: "Does the result include GST?",
@@ -749,11 +754,12 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				q: "Is this official?",
-				a: "It is an independent calculator based on the publicly reported NPCI framework. Rules can be revised, so confirm with NPCI or your payment provider before relying on it.",
+				a: "It is an independent calculator based on NPCI’s published FAQs. The start date is still to be announced and rules can be revised, so confirm with NPCI or your payment provider before relying on it.",
 			},
 		],
 		related: ["upi-payment-split-planner", "upi-charges-above-2000", "upi-bill-splitter"],
-		updated: "October 2026",
+		sources: [MDR_SOURCE],
+		updated: "December 2026",
 		ctaLabel: "Try the free bill splitter",
 	},
 	"split-electricity-bill": {
@@ -929,7 +935,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		subhead:
 			"Enter an amount up to ₹20,000. See the fewest payments that keep each at ₹2,000 or less — and whether splitting is actually worth it.",
 		intro: [
-			"The MDR framework effective 15 October 2026 charges merchants 0.4% on UPI payments above ₹2,000, capped at ₹300. Payments of ₹2,000 or less carry no MDR, so some merchants ask how many ₹2,000 payments make up an amount — ₹10,000 is five.",
+			"NPCI’s MDR framework, postponed from 15 October 2026 to a date still to be announced, will charge merchants 0.4% on UPI payments above ₹2,000, capped at ₹300. Payments of ₹2,000 or less carry no MDR, so some merchants ask how many ₹2,000 payments make up an amount — ₹10,000 is five.",
 			"This planner works that out for amounts up to ₹20,000 (ten payments), compares the fee against a single payment, and tells you honestly when it isn’t worth it. Beyond ₹20,000 it won’t generate a plan: the fee is capped at ₹300, so splitting ₹10 lakh into 500 payments would save at most ₹300 — about ₹0.60 each.",
 		],
 		howTo: [
@@ -969,11 +975,12 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			},
 			{
 				q: "Who is exempt from MDR altogether?",
-				a: "As reported, merchants receiving up to ₹1 lakh a month over UPI, all person-to-person transfers, and payments up to ₹2,000.",
+				a: "Per NPCI’s FAQs, small merchants receiving up to ₹1 lakh a month through UPI QR, all person-to-person transfers, UPI AutoPay mandates, and payments up to ₹2,000.",
 			},
 		],
 		related: ["upi-mdr-calculator", "upi-charges-above-2000", "upi-bill-splitter"],
-		updated: "October 2026",
+		sources: [MDR_SOURCE],
+		updated: "December 2026",
 		ctaLabel: "Try the free bill splitter",
 	},
 	"upi-qr-code-generator": {

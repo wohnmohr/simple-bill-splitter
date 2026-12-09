@@ -152,6 +152,23 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 				</section>
 			)}
 
+			{config.sources && (
+				<section className="px-4 sm:px-6 pb-10">
+					<div className="max-w-3xl mx-auto">
+						<h2 className="text-sm font-semibold text-ink">Sources</h2>
+						<ul className="mt-2 space-y-1 text-sm text-ink-muted">
+							{config.sources.map((s) => (
+								<li key={s.url}>
+									<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-700">
+										{s.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+
 			<section className="px-4 sm:px-6 py-12 sm:py-16 bg-surface border-y border-line">
 				<div className="max-w-3xl mx-auto">
 					<h2 className="text-xl sm:text-2xl font-bold text-ink mb-6 text-center">
