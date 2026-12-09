@@ -11,3 +11,9 @@ test("tool page titles fit a search result", () => {
 	const long = Object.values(TOOL_PAGES).filter((p) => p.metaTitle.length > 70).map((p) => p.slug);
 	assert.deepEqual(long, []);
 });
+
+// Descriptions past ~160 characters get cut with an ellipsis in results and lose the call to action.
+test("tool page descriptions fit a search result", () => {
+	const long = Object.values(TOOL_PAGES).filter((p) => p.metaDescription.length > 160).map((p) => `${p.slug} (${p.metaDescription.length})`);
+	assert.deepEqual(long, []);
+});

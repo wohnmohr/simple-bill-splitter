@@ -10,7 +10,7 @@ import { FEATURES } from "@/content/features";
 export const metadata: Metadata = {
 	title: "SplitBiller Features — Groups, UPI Settle-Up, Encrypted Sharing",
 	description:
-		"Everything SplitBiller does, in short clips: groups without signup, equal or percentage splits, fewest-payment settle up, one-tap UPI, encrypted share links, synced groups, themes, split links and free calculators.",
+		"Everything SplitBiller does, in short clips: groups without signup, fewest-payment settle up, one-tap UPI, encrypted share links, synced groups and more.",
 	alternates: { canonical: "/features" },
 };
 
