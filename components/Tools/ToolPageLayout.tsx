@@ -6,7 +6,7 @@ import { TrackedLink } from "@/components/UI/TrackedLink";
 import { LogoMark } from "@/components/UI/LogoMark";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/UI/JsonLd";
-import { breadcrumbLd, faqPageLd } from "@/lib/jsonLd";
+import { breadcrumbLd, faqPageLd, howToLd } from "@/lib/jsonLd";
 
 function ToolJsonLd({ config }: { config: ToolPageConfig }) {
 	const path = `/${config.slug}`;
@@ -25,6 +25,7 @@ function ToolJsonLd({ config }: { config: ToolPageConfig }) {
 					description: config.metaDescription,
 				}}
 			/>
+			<JsonLd data={howToLd(`How to use the ${config.title}`, config.howTo)} />
 			<JsonLd data={breadcrumbLd([["Home", "/"], ["Tools", "/tools"], [config.title, path]])} />
 		</>
 	);
@@ -175,7 +176,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 			<section className="px-4 sm:px-6 py-8 sm:py-10">
 				<div className="max-w-3xl mx-auto">
 					<h2 className="text-xl sm:text-2xl font-bold text-ink mb-6 text-center">
-						FAQ
+						Frequently asked questions
 					</h2>
 					<div className="border-t border-line">
 						{config.faqs.map((faq, i) => (
@@ -184,7 +185,7 @@ export const ToolPageLayout = ({ config }: { config: ToolPageConfig }) => {
 								className="group border-b border-line py-4"
 							>
 								<summary className="cursor-pointer font-semibold text-ink list-none flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-									{faq.q}
+									<h3>{faq.q}</h3>
 									<ChevronDown className="h-5 w-5 shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
 								</summary>
 								<p className="mt-2 text-sm text-ink-muted leading-relaxed">

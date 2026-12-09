@@ -19,8 +19,10 @@ const TABLES = [
 	"CREATE TABLE group_ops (group_id TEXT NOT NULL, seq INTEGER NOT NULL, blob TEXT NOT NULL, PRIMARY KEY (group_id, seq))",
 	"CREATE TABLE splits (id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, write_hash TEXT NOT NULL, blob TEXT NOT NULL, ip_hash TEXT NOT NULL, payments INTEGER NOT NULL DEFAULT 0)",
 ];
-async function freshDb() {
+// Open libSQL clients can keep the test process alive after its tests finish, so each test closes its own.
+async function freshDb(t) {
 	const db = createClient({ url: ":memory:" });
+	t.after(() => db.close());
 	for (const sql of TABLES) await db.execute(sql);
 	return db;
 }
@@ -28,8 +30,8 @@ async function freshDb() {
 const token = "t".repeat(43);
 const blob = (n) => "A".repeat(n);
 
-test("group ciphertext stops at everyone's daily ceiling, and refused pushes don't use it up", async () => {
-	const db = await freshDb();
+test("group ciphertext stops at everyone's daily ceiling, and refused pushes don't use it up", async (t) => {
+	const db = await freshDb(t);
 	const id = "g".repeat(22);
 	assert.equal(await insertGroup(db, { ip: "ip1", id, token, blob: blob(200), expiresAt: Date.now() + 1e6 }), "created");
 	// A wrong token is refused before it counts against everyone.
@@ -55,8 +57,8 @@ test("a pull page stays under the response limit and always moves forward", () =
 	assert.equal(fitPull([{ seq: 1, blob: blob(10) }], 5_000_000).length, 1);
 });
 
-test("re-sending an existing split doesn't use up the global ceiling", async () => {
-	const db = await freshDb();
+test("re-sending an existing split doesn't use up the global ceiling", async (t) => {
+	const db = await freshDb(t);
 	const row = (id) => ({ id, writeHash: "w", blob: blob(100), ipHash: "ip1", now: Date.now() });
 	assert.equal(await insertSplit(db, row("a".repeat(22))), "created");
 	for (let i = 0; i < 10; i++) assert.equal(await insertSplit(db, row("a".repeat(22))), "exists");

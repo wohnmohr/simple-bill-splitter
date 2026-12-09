@@ -219,7 +219,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Bill with Tax",
 		metaTitle: "Split a Bill with GST or Tax — Each Share in ₹, Free",
 		metaDescription:
-			"Work out each person’s share of a bill with GST or any tax rate included. Instant amounts in rupees and one link where everyone pays you back by UPI. Free, no signup.",
+			"Work out each person’s share of a bill with GST or any tax rate included. Amounts in rupees and one link where everyone pays you back by UPI. Free, no signup.",
 		headline: "Split a bill with tax included",
 		subhead:
 			"Enter the pre-tax amount and tax rate — or the final total — and split fairly among your group.",
@@ -264,7 +264,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Bill with Tip",
 		metaTitle: "Split Bill with Tip — Add Tip %, Divide, Collect by UPI",
 		metaDescription:
-			"Add a tip percentage to the bill and split it among friends. Per-person totals in rupees and one private link where everyone pays you back by UPI. Free, no signup.",
+			"Add a tip percentage to the bill and split it among friends. Per-person totals in rupees and one link where everyone pays you back by UPI. Free, no signup.",
 		headline: "Add the tip, then split the bill",
 		subhead:
 			"Choose 10%, 15%, 18%, 20%, or a custom tip — see each person’s share including gratuity.",
@@ -436,7 +436,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Rent by Room Size",
 		metaTitle: "Split Rent by Room Size — Fair Rent Calculator for Flatmates",
 		metaDescription:
-			"Work out a fair rent split when rooms differ in size: common area shared equally, bedrooms by square feet, extra for an attached bathroom or balcony. Worked ₹ example, free.",
+			"Split rent fairly when rooms differ: common area shared equally, bedrooms by square feet, extra for an attached bathroom or balcony. Worked ₹ example, free.",
 		headline: "Split the rent fairly when rooms differ",
 		subhead:
 			"Share the common area equally and the bedrooms by size, then settle each month by UPI.",
@@ -516,7 +516,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Splitwise Alternative",
 		metaTitle: "Splitwise Alternative in India — Free, No Signup, No Daily Limit",
 		metaDescription:
-			"A free Splitwise alternative with no account, no daily expense limit and one-tap UPI settle up. Compare features, see when Splitwise is still the better pick, and move a group over in minutes.",
+			"A free Splitwise alternative with no account, no daily expense limit and one-tap UPI settle up. Honest feature comparison and how to move a group over.",
 		headline: "A Splitwise alternative without the account",
 		subhead:
 			"Same job — who owes whom — without making friends sign up, download an app or wait out a daily limit.",
@@ -607,7 +607,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "UPI Bill Splitter",
 		metaTitle: "UPI Bill Splitter — Split in ₹, Friends Pay You in One Tap",
 		metaDescription:
-			"Split any bill in rupees and send one link: each friend taps Pay and their UPI app opens with the amount filled in. Works with GPay, PhonePe and Paytm. Free, no signup.",
+			"Split any bill in rupees and send one link: each friend taps Pay and their UPI app opens with the amount filled in. GPay, PhonePe, Paytm. Free, no signup.",
 		headline: "Split the bill, pay with UPI",
 		subhead:
 			"Calculate who owes whom in ₹, then open a UPI intent with the exact amount — or share the settlement link.",
@@ -804,7 +804,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Electricity Bill",
 		metaTitle: "Split Electricity Bill Between Roommates — Fair by Usage or Equal",
 		metaDescription:
-			"Split an electricity bill fairly between roommates or flatmates — equally, by sub-meter units, or by AC hours. Worked ₹ examples, instant shares and a UPI-ready settlement link.",
+			"Split an electricity bill fairly between flatmates: equally, by sub-meter units or by AC hours. Worked ₹ examples and a UPI link to settle up. Free.",
 		headline: "Split the electricity bill fairly",
 		subhead:
 			"Equal, by usage, or by room — enter each person’s share and see who owes whom.",
@@ -884,7 +884,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Swiggy / Zomato Bill",
 		metaTitle: "Split a Swiggy or Zomato Order — Delivery Fee, GST & Discounts",
 		metaDescription:
-			"Scan your Swiggy, Zomato or Instamart order screenshot, tap who had what, and get each person’s fair share with delivery fee, GST and discounts included. Read on your phone, free, no signup.",
+			"Scan a Swiggy, Zomato or Instamart order screenshot, tap who had what, and get each fair share with delivery fee, GST and discounts. Free, no signup.",
 		headline: "Split a Swiggy or Zomato order fairly",
 		subhead:
 			"Scan the order screenshot, tap who had what, and everyone’s share comes out right, with fees, GST and discounts shared fairly.",
@@ -1025,7 +1025,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "UPI QR Code Generator",
 		metaTitle: "UPI QR Code Generator — Free QR & Payment Link with Amount",
 		metaDescription:
-			"Create a UPI QR code and payment link from your UPI ID, with an optional amount and note. Download the PNG and scan with any UPI app. Free, no signup, nothing uploaded.",
+			"Create a UPI QR code and payment link from your UPI ID, with an optional amount and note. Download the PNG, scan with any UPI app. Free, nothing uploaded.",
 		headline: "Make a UPI QR code in seconds",
 		subhead:
 			"Enter your UPI ID, add an amount and note if you like, and get a QR and pay link anyone can use.",
@@ -1192,7 +1192,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Secret Santa Generator",
 		metaTitle: "Secret Santa Generator — Free Draw with Private Links, No Signup",
 		metaDescription:
-			"Draw Secret Santa for your group in seconds. Everyone gets a private link showing only their match. Set a budget and exclude couples. No signup, no emails.",
+			"Draw Secret Santa in seconds. Everyone gets a private link with only their match. Set a budget and pick who shouldn’t draw each other. No signup, no emails.",
 		headline: "Draw Secret Santa without the hat",
 		subhead:
 			"Add names, set a budget, and send each person their own private link.",
@@ -1356,11 +1356,11 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "GST Calculator",
 		metaTitle: "GST Calculator India — Add or Remove GST (CGST + SGST), Free",
 		metaDescription:
-			"Free GST calculator for India. Add GST to a price or remove it from a GST-inclusive amount at 5%, 12%, 18%, 28% or any rate, with CGST and SGST breakup and a per-person split.",
+			"Free GST calculator for India: add or remove GST at the new 5%, 18% and 40% slabs or any rate, with the CGST and SGST breakup and a per-person split.",
 		headline: "Add or remove GST instantly",
 		subhead: "Enter an amount and a rate to see the GST, CGST, SGST and final price.",
 		intro: [
-			"Add GST to a price, or work backwards from a GST-inclusive amount to find the original price and the tax. Choose the common slabs — 5%, 12%, 18%, 28% — or type any rate.",
+			"Add GST to a price, or work backwards from a GST-inclusive amount to find the original price and the tax. Tap a slab (5%, 18% or the 40% special rate, plus 0.25% and 3% for gems and gold) or type any rate.",
 			"The result shows the CGST and SGST halves for intra-state sales. Need to share a GST bill? Enter the number of people to see each person’s share.",
 		],
 		howTo: [
@@ -1371,10 +1371,11 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		faqs: [
 			{ q: "How is GST calculated?", a: "Adding GST: price × (1 + rate ÷ 100). Removing GST: price ÷ (1 + rate ÷ 100)." },
 			{ q: "What are CGST and SGST?", a: "For sales within a state, GST splits equally into central (CGST) and state (SGST) halves. For inter-state sales the full amount is IGST." },
-			{ q: "Which GST rates are valid?", a: "Check the current slabs on the official GST portal — rates and goods categories change. You can enter any rate here." },
+			{ q: "Which GST rates apply now?", a: "From 22 September 2025 most goods and services moved to two slabs, 5% and 18%, with a 40% special rate for luxury and sin goods. The old 12% and 28% items were moved into these. Cigarettes, beedi and some tobacco stay on their old rates plus compensation cess for now. Check your invoice for the rate on a specific item; you can type any rate here." },
 			{ q: "Is this tax advice?", a: "No. It’s a calculator; confirm figures with your invoice or accountant." },
 		],
 		related: ["split-bill-with-tax", "upi-bill-splitter", "discount-calculator"],
+		sources: [{ label: "GST Council FAQs on the 56th meeting rate changes (September 2025)", url: "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf" }],
 		schemaCategory: "FinanceApplication",
 		cta: { heading: "Splitting a GST bill?", body: "Use the free SplitBiller UPI bill splitter to settle up in ₹." },
 		ctaLabel: "Open full SplitBiller",

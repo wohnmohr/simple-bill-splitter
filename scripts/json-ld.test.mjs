@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./fixtures/alias.mjs", import.meta.url);
-const { breadcrumbLd, faqPageLd, toJsonLd } = await import("../lib/jsonLd.ts");
+const { breadcrumbLd, faqPageLd, howToLd, itemListLd, orgPageLd, toJsonLd } = await import("../lib/jsonLd.ts");
 
 test("FAQ pairs become schema.org questions with accepted answers", () => {
 	const ld = faqPageLd([{ q: "Free?", a: "Yes." }]);
@@ -25,4 +25,20 @@ test("text can't close the script tag early", () => {
 	const json = toJsonLd(faqPageLd([{ q: "</script><script>alert(1)</script>", a: "a < b" }]));
 	assert.ok(!json.includes("<"));
 	assert.equal(JSON.parse(json).mainEntity[0].name, "</script><script>alert(1)</script>");
+});
+
+test("how-to steps are numbered in order", () => {
+	const ld = howToLd("How to split", [{ title: "Add people", body: "Type names." }, { title: "Share", body: "Send the link." }]);
+	assert.deepEqual(ld.step.map((s) => [s.position, s.name, s.text]), [[1, "Add people", "Type names."], [2, "Share", "Send the link."]]);
+});
+
+test("item lists point at absolute www URLs", () => {
+	const ld = itemListLd([["Trip", "/split/trip"]]);
+	assert.deepEqual(ld.itemListElement, [{ "@type": "ListItem", position: 1, name: "Trip", url: "https://www.splitbiller.com/split/trip" }]);
+});
+
+test("about and contact pages point at the one organization entity", () => {
+	const [page, org] = orgPageLd("AboutPage", "/about")["@graph"];
+	assert.equal(page.about["@id"], org["@id"]);
+	assert.equal(page.url, "https://www.splitbiller.com/about");
 });

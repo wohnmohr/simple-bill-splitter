@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { PageFrame } from "@/components/PayStory/PageFrame";
 import { TemplateGrid } from "@/components/PayStory/TemplateGrid";
 import { BillLinkPromo } from "@/components/PayStory/BillLinkPromo";
+import { TEMPLATES } from "@/utils/payStory";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { itemListLd } from "@/lib/jsonLd";
 
 const title = "Split Anything and Share One UPI Link";
 const description =
@@ -26,6 +29,7 @@ export const metadata: Metadata = {
 export default function SplitHubPage() {
 	return (
 		<PageFrame wide>
+			<JsonLd data={itemListLd(TEMPLATES.map((t) => [t.label, `/split/${t.id}`]))} />
 			<div className="mx-auto w-full max-w-5xl min-w-0 px-4 py-10 sm:py-14">
 				<h1 className="font-display text-3xl font-semibold text-ink [text-wrap:balance] sm:text-5xl">
 					What are you splitting?
