@@ -32,6 +32,10 @@ const hello = (origin, data = "splitbiller:widget") => {
 	return { received, close: () => port2.close() };
 };
 const settle = () => new Promise((r) => setTimeout(r, 10));
+/** Waits until `n` messages have arrived (ports deliver on a later turn, later still on a busy CI runner). */
+const receive = async (app, n) => {
+	for (const end = Date.now() + 2000; app.received.length < n && Date.now() < end; ) await settle();
+};
 
 test("formats each side, joining currencies", () => {
 	assert.deepEqual(widgetTotals([group("a", "me", 2400), group("b", "p2", 600), group("c", "p2", 40, USD)]), {
@@ -45,7 +49,7 @@ test("answers the app's hello with the totals, then sends every change", async (
 	updateWidget([group("a", "me", 2400)]);
 	const app = hello("https://splitbiller.com");
 	updateWidget([group("a", "me", 2400), group("b", "p2", 600)]);
-	await settle();
+	await receive(app, 2);
 	assert.deepEqual(app.received, [
 		{ getBack: "₹1,200", owe: "" },
 		{ getBack: "₹1,200", owe: "₹300" },
