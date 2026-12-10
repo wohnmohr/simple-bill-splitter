@@ -301,3 +301,18 @@
 		font-size: 16px !important;
 	}
 }
+
+/* Segmented controls (the split picker): Mantine's grays ignore our dark theme. */
+html .mantine-SegmentedControl-root {
+	background-color: rgb(var(--sb-line));
+	--sc-color: rgb(var(--sb-surface));
+}
+html .mantine-SegmentedControl-control {
+	--separator-color: rgb(var(--sb-line-strong));
+}
+html .mantine-SegmentedControl-label {
+	color: rgb(var(--sb-ink-soft));
+}
+html .mantine-SegmentedControl-label[data-active] {
+	color: rgb(var(--sb-ink));
+}
