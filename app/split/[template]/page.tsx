@@ -79,7 +79,9 @@ export default async function SplitTemplatePage({ params }: { params: Promise<{ 
 					<div className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
 						{t.faqs.map((f) => (
 							<details key={f.q} className="group p-4">
-								<summary className="cursor-pointer font-semibold text-ink">{f.q}</summary>
+								<summary className="cursor-pointer font-semibold text-ink">
+									<h3 className="inline">{f.q}</h3>
+								</summary>
 								<p className="mt-2 text-sm text-ink-soft">{f.a}</p>
 							</details>
 						))}

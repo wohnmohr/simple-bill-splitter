@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, HelpCircle, Lightbulb, Mail, Users } from "lucide-react";
 import { SiteNav } from "@/components/Landing/SiteNav";
 import { SiteFooter } from "@/components/Landing/SiteFooter";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { orgPageLd } from "@/lib/jsonLd";
 import { TallyForm } from "@/components/UI/TallyForm";
 import { BOOKING_URL, CONTACT_EMAIL, CONTACT_FORM_ID } from "@/content/contact";
 
@@ -22,6 +24,7 @@ const ELSEWHERE = [
 export default function ContactPage() {
 	return (
 		<main className="page-shell min-h-screen bg-paper text-ink">
+			<JsonLd data={orgPageLd("ContactPage", "/contact")} />
 			<SiteNav />
 
 			<div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">

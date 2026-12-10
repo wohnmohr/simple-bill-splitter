@@ -7,7 +7,7 @@ import { CURRENCIES } from "@/constants";
 
 const TOOL = "gst-calculator";
 const INR = CURRENCIES[0];
-const RATES = ["0.25", "3", "5", "12", "18", "28"];
+const RATES = ["0.25", "3", "5", "18", "40"];
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 

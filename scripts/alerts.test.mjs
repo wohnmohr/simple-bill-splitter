@@ -38,8 +38,9 @@ test("only the browsers' push services are accepted", () => {
 	assert.deepEqual(cleanSubscription({ ...sub("https://fcm.googleapis.com/x"), extra: "dropped" }), sub("https://fcm.googleapis.com/x"));
 });
 
-test("the device that made a change isn't alerted, and nobody twice in a row", async () => {
+test("the device that made a change isn't alerted, and nobody twice in a row", async (t) => {
 	const db = createClient({ url: ":memory:" });
+	t.after(() => db.close());
 	await db.execute("CREATE TABLE group_push (group_id TEXT NOT NULL, endpoint_hash TEXT NOT NULL, sub TEXT NOT NULL, notified_at INTEGER NOT NULL DEFAULT 0, fails INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (group_id, endpoint_hash))");
 	const mine = "https://fcm.googleapis.com/fcm/send/mine";
 	const theirs = "https://fcm.googleapis.com/fcm/send/theirs";
@@ -64,8 +65,9 @@ test("the device that made a change isn't alerted, and nobody twice in a row", a
 	assert.deepEqual(sent.map(([e]) => e), [mine]);
 });
 
-test("dead sign-ups are forgotten so they can't fill a group's slots", async () => {
+test("dead sign-ups are forgotten so they can't fill a group's slots", async (t) => {
 	const db = createClient({ url: ":memory:" });
+	t.after(() => db.close());
 	await db.execute("CREATE TABLE group_push (group_id TEXT NOT NULL, endpoint_hash TEXT NOT NULL, sub TEXT NOT NULL, notified_at INTEGER NOT NULL DEFAULT 0, fails INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (group_id, endpoint_hash))");
 	const ok = "https://fcm.googleapis.com/fcm/send/ok";
 	const refused = "https://fcm.googleapis.com/fcm/send/refused";

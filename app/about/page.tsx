@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, IndianRupee, Lock, MapPin, Smartphone } from "lucide-react";
 import { SiteNav } from "@/components/Landing/SiteNav";
 import { SiteFooter } from "@/components/Landing/SiteFooter";
+import { JsonLd } from "@/components/UI/JsonLd";
+import { orgPageLd } from "@/lib/jsonLd";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/content/contact";
 
@@ -44,6 +46,7 @@ const PROMISES = [
 export default function AboutPage() {
 	return (
 		<main className="page-shell min-h-screen bg-paper text-ink">
+			<JsonLd data={orgPageLd("AboutPage", "/about")} />
 			<SiteNav />
 
 			<header className="px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16">

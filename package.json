@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/copy-ocr-assets.mjs && next dev",
     "build": "node scripts/copy-ocr-assets.mjs && next build",
-    "test": "node --test --experimental-strip-types scripts/*.test.mjs",
+    "test": "node --test --test-force-exit --experimental-strip-types scripts/*.test.mjs",
     "start": "next start",
     "lint": "next lint"
   },

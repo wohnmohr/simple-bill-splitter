@@ -219,7 +219,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Bill with Tax",
 		metaTitle: "Split a Bill with GST or Tax — Each Share in ₹, Free",
 		metaDescription:
-			"Work out each person’s share of a bill with GST or any tax rate included. Instant amounts in rupees and one link where everyone pays you back by UPI. Free, no signup.",
+			"Work out each person’s share of a bill with GST or any tax rate included. Amounts in rupees and one link where everyone pays you back by UPI. Free, no signup.",
 		headline: "Split a bill with tax included",
 		subhead:
 			"Enter the pre-tax amount and tax rate — or the final total — and split fairly among your group.",
@@ -264,7 +264,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Bill with Tip",
 		metaTitle: "Split Bill with Tip — Add Tip %, Divide, Collect by UPI",
 		metaDescription:
-			"Add a tip percentage to the bill and split it among friends. Per-person totals in rupees and one private link where everyone pays you back by UPI. Free, no signup.",
+			"Add a tip percentage to the bill and split it among friends. Per-person totals in rupees and one link where everyone pays you back by UPI. Free, no signup.",
 		headline: "Add the tip, then split the bill",
 		subhead:
 			"Choose 10%, 15%, 18%, 20%, or a custom tip — see each person’s share including gratuity.",
@@ -314,7 +314,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		subhead:
 			"Someone ordered steak, someone had water. Assign exact shares without awkward debates.",
 		intro: [
-			"Equal splits fail when orders differ. Assign each person a dollar/rupee amount or a percentage of the total.",
+			"Equal splits fail when orders differ. Give each person an exact amount or a percentage of the total.",
 			"The calculator validates that shares add up, then builds a settlement you can share.",
 		],
 		howTo: [
@@ -331,6 +331,38 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 				body: "Mark who paid the bill, then share the encrypted result.",
 			},
 		],
+		guide: [
+			{
+				heading: "Worked example: four people, one ₹3,000 dinner",
+				body: [
+					"The food came to ₹2,500 and tax plus service added ₹500, so the bill is ₹3,000. Asha had the steak and drinks, Dev only had soup. The fairest split charges each person for what they ordered and shares the tax and service in the same proportion.",
+					"Tax and service are 20% of the food (₹500 ÷ ₹2,500), so each person pays their order × 1.2. Type those totals as exact amounts, or as 40%, 30%, 20% and 10%: both give the same result.",
+				],
+				table: {
+					head: ["Person", "Ordered", "Tax + service", "Pays"],
+					rows: [
+						["Asha", "₹1,000", "₹200", "₹1,200"],
+						["Ben", "₹750", "₹150", "₹900"],
+						["Chitra", "₹500", "₹100", "₹600"],
+						["Dev", "₹250", "₹50", "₹300"],
+						["Total", "₹2,500", "₹500", "₹3,000"],
+					],
+				},
+			},
+			{
+				heading: "Amounts or percentages?",
+				body: [
+					"Use exact amounts when you can read each person’s items off the bill, like a restaurant or a grocery run. The calculator tells you if the amounts don’t add up to the total yet.",
+					"Use percentages for things agreed in advance, like rent by room size or a 60/40 couple split. If they don’t add up to 100, they are scaled to fit: 50, 30 and 30 (110 in all) become about 45.5%, 27.3% and 27.3%.",
+				],
+			},
+			{
+				heading: "Shared dishes and the person who paid",
+				body: [
+					"Split shared starters equally first, then add each person’s own items. Whoever paid the bill still owes their own share; they just collect the rest. In the example, if Ben paid ₹3,000, Asha sends him ₹1,200, Chitra ₹600 and Dev ₹300.",
+				],
+			},
+		],
 		faqs: [
 			{
 				q: "Can I mix equal and unequal expenses?",
@@ -339,6 +371,10 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{
 				q: "What if percentages don’t sum to 100?",
 				a: "We’ll normalize them proportionally, or you can fix them until they total 100%.",
+			},
+			{
+				q: "How do I split tax and service charge when orders differ?",
+				a: "Share them in proportion to what each person ordered: work out tax and service as a percentage of the food, then add that percentage to each person’s order. On a ₹2,500 meal with ₹500 of tax and service, everyone pays their order × 1.2.",
 			},
 		],
 		related: [
@@ -400,7 +436,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Rent by Room Size",
 		metaTitle: "Split Rent by Room Size — Fair Rent Calculator for Flatmates",
 		metaDescription:
-			"Work out a fair rent split when rooms differ in size: common area shared equally, bedrooms by square feet, extra for an attached bathroom or balcony. Worked ₹ example, free.",
+			"Split rent fairly when rooms differ: common area shared equally, bedrooms by square feet, extra for an attached bathroom or balcony. Worked ₹ example, free.",
 		headline: "Split the rent fairly when rooms differ",
 		subhead:
 			"Share the common area equally and the bedrooms by size, then settle each month by UPI.",
@@ -480,7 +516,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Splitwise Alternative",
 		metaTitle: "Splitwise Alternative in India — Free, No Signup, No Daily Limit",
 		metaDescription:
-			"A free Splitwise alternative with no account, no daily expense limit and one-tap UPI settle up. Compare features, see when Splitwise is still the better pick, and move a group over in minutes.",
+			"A free Splitwise alternative with no account, no daily expense limit and one-tap UPI settle up. Honest feature comparison and how to move a group over.",
 		headline: "A Splitwise alternative without the account",
 		subhead:
 			"Same job — who owes whom — without making friends sign up, download an app or wait out a daily limit.",
@@ -571,7 +607,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "UPI Bill Splitter",
 		metaTitle: "UPI Bill Splitter — Split in ₹, Friends Pay You in One Tap",
 		metaDescription:
-			"Split any bill in rupees and send one link: each friend taps Pay and their UPI app opens with the amount filled in. Works with GPay, PhonePe and Paytm. Free, no signup.",
+			"Split any bill in rupees and send one link: each friend taps Pay and their UPI app opens with the amount filled in. GPay, PhonePe, Paytm. Free, no signup.",
 		headline: "Split the bill, pay with UPI",
 		subhead:
 			"Calculate who owes whom in ₹, then open a UPI intent with the exact amount — or share the settlement link.",
@@ -768,7 +804,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Electricity Bill",
 		metaTitle: "Split Electricity Bill Between Roommates — Fair by Usage or Equal",
 		metaDescription:
-			"Split an electricity bill fairly between roommates or flatmates — equally, by sub-meter units, or by AC hours. Worked ₹ examples, instant shares and a UPI-ready settlement link.",
+			"Split an electricity bill fairly between flatmates: equally, by sub-meter units or by AC hours. Worked ₹ examples and a UPI link to settle up. Free.",
 		headline: "Split the electricity bill fairly",
 		subhead:
 			"Equal, by usage, or by room — enter each person’s share and see who owes whom.",
@@ -848,7 +884,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Split Swiggy / Zomato Bill",
 		metaTitle: "Split a Swiggy or Zomato Order — Delivery Fee, GST & Discounts",
 		metaDescription:
-			"Scan your Swiggy, Zomato or Instamart order screenshot, tap who had what, and get each person’s fair share with delivery fee, GST and discounts included. Read on your phone, free, no signup.",
+			"Scan a Swiggy, Zomato or Instamart order screenshot, tap who had what, and get each fair share with delivery fee, GST and discounts. Free, no signup.",
 		headline: "Split a Swiggy or Zomato order fairly",
 		subhead:
 			"Scan the order screenshot, tap who had what, and everyone’s share comes out right, with fees, GST and discounts shared fairly.",
@@ -989,7 +1025,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "UPI QR Code Generator",
 		metaTitle: "UPI QR Code Generator — Free QR & Payment Link with Amount",
 		metaDescription:
-			"Create a UPI QR code and payment link from your UPI ID, with an optional amount and note. Download the PNG and scan with any UPI app. Free, no signup, nothing uploaded.",
+			"Create a UPI QR code and payment link from your UPI ID, with an optional amount and note. Download the PNG, scan with any UPI app. Free, nothing uploaded.",
 		headline: "Make a UPI QR code in seconds",
 		subhead:
 			"Enter your UPI ID, add an amount and note if you like, and get a QR and pay link anyone can use.",
@@ -1156,7 +1192,7 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "Secret Santa Generator",
 		metaTitle: "Secret Santa Generator — Free Draw with Private Links, No Signup",
 		metaDescription:
-			"Draw Secret Santa for your group in seconds. Everyone gets a private link showing only their match. Set a budget and exclude couples. No signup, no emails.",
+			"Draw Secret Santa in seconds. Everyone gets a private link with only their match. Set a budget and pick who shouldn’t draw each other. No signup, no emails.",
 		headline: "Draw Secret Santa without the hat",
 		subhead:
 			"Add names, set a budget, and send each person their own private link.",
@@ -1227,11 +1263,32 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{ title: "Spin", body: "Tap the button and watch the wheel settle on a name." },
 			{ title: "Draw again", body: "Spin again, or remove each winner to pick a whole order." },
 		],
+		guide: [
+			{
+				heading: "How fair is one spin?",
+				body: [
+					"Each name has exactly the same chance: one in the number of names. The winner is picked with your browser’s Web Crypto random generator, which avoids the small bias of simpler random functions, and only then does the wheel animate to it.",
+					"Because spins are independent, the same person can win twice in a row. With five names that happens one time in 25 (4%). Tick “remove the winner” if each person should only be picked once.",
+				],
+				table: {
+					head: ["Names on the wheel", "Chance for each"],
+					rows: [["2", "50%"], ["4", "25%"], ["5", "20%"], ["10", "10%"], ["20", "5%"]],
+				},
+			},
+			{
+				heading: "Picking an order, not just a winner",
+				body: [
+					"To set a full order, like who presents first or whose turn it is to host, keep “remove the winner” on and spin until the wheel is empty. Five people can be ordered 120 different ways, and each order is equally likely.",
+					"Deciding who pays the whole bill this time? Spin once, then keep a running tab in a SplitBiller group so the next dinner can even it out.",
+				],
+			},
+		],
 		faqs: [
 			{ q: "Is the wheel really random?", a: "Yes. The winner is chosen first with the Web Crypto random generator, then the wheel animates to land on it — the animation never affects the result." },
 			{ q: "Are my names saved?", a: "No. Everything runs in your browser; nothing is sent to our servers." },
 			{ q: "How many names can I add?", a: "Up to 50. Beyond that the wheel gets too crowded to read." },
 			{ q: "Can I use it to decide who pays the bill?", a: "Yes — add everyone at the table and spin. Then split the rest fairly with the free bill splitter." },
+			{ q: "Can the same name win twice in a row?", a: "Yes, unless you tick “remove the winner”. Each spin is independent, so with five names the same person wins twice in a row one time in 25." },
 		],
 		related: ["random-team-generator", "restaurant-bill-splitter", "secret-santa-generator", "split-bill-unequally"],
 		schemaCategory: "UtilitiesApplication",
@@ -1256,9 +1313,36 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{ title: "Choose the split", body: "Either a number of teams or people per team." },
 			{ title: "Shuffle and copy", body: "Reshuffle as often as you like, then copy the result." },
 		],
+		guide: [
+			{
+				heading: "How the teams are made",
+				body: [
+					"The list is shuffled with an unbiased Fisher–Yates shuffle using your browser’s Web Crypto random generator, then names are dealt round-robin into the teams, like dealing cards. That is why team sizes never differ by more than one.",
+					"Choosing people per team works out the number of teams first, rounding up, and then deals evenly. So 10 players at 4 per team gives 3 teams of 4, 3 and 3, rather than 4, 4 and 2.",
+				],
+				table: {
+					head: ["Players", "You choose", "Teams you get"],
+					rows: [
+						["10", "2 teams", "5 and 5"],
+						["10", "3 teams", "4, 3 and 3"],
+						["10", "4 per team", "4, 3 and 3"],
+						["14", "7-a-side (7 per team)", "7 and 7"],
+						["22", "4 teams", "6, 6, 5 and 5"],
+					],
+				},
+			},
+			{
+				heading: "Fair teams for a turf or office game",
+				body: [
+					"A random draw is fair, but it doesn’t know who is good. If two strong players land together, reshuffle; or put the captains on separate lines first and swap them after the draw.",
+					"Booked a turf? Copy the teams to WhatsApp, then split the booking fee per player in a SplitBiller group so everyone pays you back by UPI.",
+				],
+			},
+		],
 		faqs: [
 			{ q: "Are the teams balanced?", a: "Team sizes are as even as possible. The tool doesn’t rate skill — it’s a fair random draw." },
-			{ q: "What if the numbers don’t divide evenly?", a: "Some teams get one extra person." },
+			{ q: "What if the numbers don’t divide evenly?", a: "Some teams get one extra person. For example, 10 players in 3 teams gives teams of 4, 3 and 3." },
+			{ q: "How many teams do I get if I choose people per team?", a: "The number of players divided by the team size, rounded up, with sizes kept as even as possible. 10 players at 4 per team makes 3 teams of 4, 3 and 3." },
 			{ q: "Is anything stored?", a: "No. The shuffle runs in your browser." },
 		],
 		related: ["random-name-picker", "secret-santa-generator", "group-contribution-collector"],
@@ -1272,11 +1356,11 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		title: "GST Calculator",
 		metaTitle: "GST Calculator India — Add or Remove GST (CGST + SGST), Free",
 		metaDescription:
-			"Free GST calculator for India. Add GST to a price or remove it from a GST-inclusive amount at 5%, 12%, 18%, 28% or any rate, with CGST and SGST breakup and a per-person split.",
+			"Free GST calculator for India: add or remove GST at the new 5%, 18% and 40% slabs or any rate, with the CGST and SGST breakup and a per-person split.",
 		headline: "Add or remove GST instantly",
 		subhead: "Enter an amount and a rate to see the GST, CGST, SGST and final price.",
 		intro: [
-			"Add GST to a price, or work backwards from a GST-inclusive amount to find the original price and the tax. Choose the common slabs — 5%, 12%, 18%, 28% — or type any rate.",
+			"Add GST to a price, or work backwards from a GST-inclusive amount to find the original price and the tax. Tap a slab (5%, 18% or the 40% special rate, plus 0.25% and 3% for gems and gold) or type any rate.",
 			"The result shows the CGST and SGST halves for intra-state sales. Need to share a GST bill? Enter the number of people to see each person’s share.",
 		],
 		howTo: [
@@ -1287,10 +1371,11 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 		faqs: [
 			{ q: "How is GST calculated?", a: "Adding GST: price × (1 + rate ÷ 100). Removing GST: price ÷ (1 + rate ÷ 100)." },
 			{ q: "What are CGST and SGST?", a: "For sales within a state, GST splits equally into central (CGST) and state (SGST) halves. For inter-state sales the full amount is IGST." },
-			{ q: "Which GST rates are valid?", a: "Check the current slabs on the official GST portal — rates and goods categories change. You can enter any rate here." },
+			{ q: "Which GST rates apply now?", a: "From 22 September 2025 most goods and services moved to two slabs, 5% and 18%, with a 40% special rate for luxury and sin goods. The old 12% and 28% items were moved into these. Cigarettes, beedi and some tobacco stay on their old rates plus compensation cess for now. Check your invoice for the rate on a specific item; you can type any rate here." },
 			{ q: "Is this tax advice?", a: "No. It’s a calculator; confirm figures with your invoice or accountant." },
 		],
 		related: ["split-bill-with-tax", "upi-bill-splitter", "discount-calculator"],
+		sources: [{ label: "GST Council FAQs on the 56th meeting rate changes (September 2025)", url: "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf" }],
 		schemaCategory: "FinanceApplication",
 		cta: { heading: "Splitting a GST bill?", body: "Use the free SplitBiller UPI bill splitter to settle up in ₹." },
 		ctaLabel: "Open full SplitBiller",
@@ -1313,9 +1398,39 @@ export const TOOL_PAGES: Record<ToolSlug, ToolPageConfig> = {
 			{ title: "Add discounts", body: "A main discount, plus an optional extra coupon." },
 			{ title: "Compare", body: "See what you pay, what you save and the effective percentage." },
 		],
+		guide: [
+			{
+				heading: "Worked example: 30% off, then an extra 10%",
+				body: [
+					"A ₹2,000 jacket is 30% off, and the app gives an extra 10% at checkout. The first discount takes it to ₹1,400 (₹2,000 × 0.7). The extra 10% applies to ₹1,400, not ₹2,000, so you pay ₹1,260 (₹1,400 × 0.9).",
+					"You saved ₹740, which is 37% of the original price, not 40%. A flat 40% off would have cost ₹1,200, ₹60 less.",
+				],
+			},
+			{
+				heading: "Which offer is better?",
+				body: ["The same ₹2,000 item under common offers. The real discount is what you saved divided by the original price."],
+				table: {
+					head: ["Offer", "You pay per item", "Real discount"],
+					rows: [
+						["40% off", "₹1,200", "40%"],
+						["30% + extra 10% off", "₹1,260", "37%"],
+						["Buy 2, get 1 free", "₹1,333.33 (₹4,000 for 3)", "33.3%"],
+						["Flat ₹500 off", "₹1,500", "25%"],
+					],
+				},
+			},
+			{
+				heading: "Find the original price from the sale price",
+				body: [
+					"Divide the sale price by what is left after the discount: original = sale price ÷ (1 − discount ÷ 100). A ₹1,400 price after 30% off was ₹1,400 ÷ 0.7 = ₹2,000.",
+					"Bought it together? Enter the number of people to see each share: ₹1,260 between three friends is ₹420 each.",
+				],
+			},
+		],
 		faqs: [
 			{ q: "Do two discounts add up?", a: "No. The second applies to the already-reduced price, so 30% + 10% is 37% off in total." },
 			{ q: "How is the sale price calculated?", a: "Price × (1 − discount ÷ 100), applied once per discount." },
+			{ q: "Is buy 2 get 1 free the same as 50% off?", a: "No. You pay for two items and get three, so each costs two thirds of the price: a 33.3% discount. Buy 1 get 1 free is 50% off, if you wanted both." },
 			{ q: "Can I split a discounted bill?", a: "Yes — enter the number of people and see each share." },
 		],
 		related: ["gst-calculator", "split-bill-with-tip", "restaurant-bill-splitter"],
