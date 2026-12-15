@@ -21,6 +21,7 @@ import { SyncModal } from "@/components/Group/SyncModal";
 import { ThemeModal } from "@/components/Group/ThemeModal";
 import { IdentitySheet } from "@/components/Group/IdentitySheet";
 import { InviteNudge } from "@/components/Group/InviteNudge";
+import { JoinWelcome } from "@/components/Group/JoinWelcome";
 import { TripCard } from "@/components/Group/TripCard";
 import { GroupAwards } from "@/components/Group/GroupAwards";
 import { SettledCardModal } from "@/components/Group/SettledCardModal";
@@ -316,7 +317,7 @@ export default function Home() {
 	// Inviting asks who you are first (if nobody has), so friends can't pick you.
 	const startInvite = () => (currentGroup?.meId === undefined ? setIdentityAsk("invite") : setShowSync(true));
 	const finishIdentity = (how: "joined" | "claimed" | "looking" | "closed") => {
-		if (currentGroup && how !== "closed") track("group_identity_chosen", { how, synced: !!currentGroup.sync });
+		if (currentGroup) track("group_identity_chosen", { how, synced: !!currentGroup.sync });
 		if (identityAsk === "invite") setShowSync(true);
 		setIdentityAsk(null);
 	};
@@ -571,6 +572,14 @@ export default function Home() {
 
 								{currentGroup.members.length > 0 && (
 									<>
+										{/* After "Which one are you?": it waits until the identity sheet is done. */}
+										{canAdd && currentGroup.meId !== undefined && (
+											<JoinWelcome
+												group={currentGroup}
+												onAddExpense={() => setShowExpenseForm(true)}
+												onPickMe={() => setIdentityAsk("pick")}
+											/>
+										)}
 										{!currentGroup.closedAt &&
 											currentGroup.members.length > 1 &&
 											expenses.some((e) => e.kind !== "payment") && (

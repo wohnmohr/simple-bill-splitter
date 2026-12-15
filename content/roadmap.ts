@@ -47,6 +47,7 @@ export const SHIPPED: { month: string; items: ShippedItem[] }[] = [
 	{
 		month: "December 2026",
 		items: [
+			{ title: "Join a group and add your first expense, or turn on alerts, in one tap", href: "/dashboard" },
 			{ title: "Watch the 40-second demo on its own page", href: "/demo" },
 			{ title: "Group awards that change hands as you split, a settle streak, and a story card to share when everyone has paid", href: "/dashboard" },
 			{ title: "Send the first split to your group chat in one tap", href: "/dashboard" },
