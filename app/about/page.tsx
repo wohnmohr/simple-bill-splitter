@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/UI/JsonLd";
 import { orgPageLd } from "@/lib/jsonLd";
 import { TrackedLink } from "@/components/UI/TrackedLink";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/content/contact";
+import { STARTUP_TALK_LINKEDIN_URL, STARTUP_TALK_URL } from "@/content/press";
 
 export const metadata: Metadata = {
 	title: "About SplitBiller | Who makes it and how it handles your money",
@@ -92,6 +93,22 @@ export default function AboutPage() {
 						or{" "}
 						<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 underline hover:text-brand-800">
 							book a 15-minute call
+						</a>
+						.
+					</p>
+					<p className="mt-3 text-ink-soft">
+						Startup.Talk featured SplitBiller in its Startups in Spotlight series. Read the{" "}
+						<a href={STARTUP_TALK_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 underline hover:text-brand-800">
+							founder interview
+						</a>{" "}
+						or{" "}
+						<a
+							href={STARTUP_TALK_LINKEDIN_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="font-medium text-brand-700 underline hover:text-brand-800"
+						>
+							the LinkedIn post
 						</a>
 						.
 					</p>
