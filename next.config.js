@@ -13,7 +13,7 @@ const contentSecurityPolicy = [
 	"default-src 'self'",
 	`script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${posthogAssets}${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval' https://va.vercel-scripts.com"}`,
 	"style-src 'self' 'unsafe-inline'",
-	"img-src 'self' data: blob: https://ph-files.imgix.net https://r2.direasy-multi-tenant.focusapps.app",
+	"img-src 'self' data: blob: https://ph-files.imgix.net https://r2.direasy-multi-tenant.focusapps.app https://startup.talk",
 	`media-src 'self' blob: ${promoVideoHost}`.trim(),
 	"font-src 'self'",
 	`connect-src 'self' ${posthogHost} ${posthogAssets}`,
