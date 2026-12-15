@@ -54,4 +54,20 @@ export const breadcrumbLd = (trail: [name: string, path: string][]): JsonLdData 
 });
 
 /** JSON for a <script> tag: "<" is escaped so no string can close the tag early. */
+/** A video whose own page is its watch page; `src` and `thumbnail` may be site paths or absolute URLs. */
+export const videoLd = (v: { name: string; description: string; src: string; thumbnail: string; uploadDate: string; duration: string }): JsonLdData => {
+	const abs = (u: string) => (u.startsWith("/") ? `${SITE_URL}${u}` : u);
+	return {
+		"@context": "https://schema.org",
+		"@type": "VideoObject",
+		name: v.name,
+		description: v.description,
+		thumbnailUrl: [abs(v.thumbnail)],
+		contentUrl: abs(v.src),
+		uploadDate: v.uploadDate,
+		duration: v.duration,
+		publisher: { "@id": ORGANIZATION_ID },
+	};
+};
+
 export const toJsonLd = (data: JsonLdData) => JSON.stringify(data).replace(/</g, "\\u003c");
