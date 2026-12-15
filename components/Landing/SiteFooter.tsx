@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/UI/LogoMark";
 import { TOOL_PAGES, ToolSlug } from "@/content/tools";
+import { STARTUP_TALK_BADGE, STARTUP_TALK_URL } from "@/content/press";
 
 const PH_ICON =
 	"https://ph-files.imgix.net/e82f50fe-9e12-48be-b029-948fa71563cd.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&h=32&w=32";
@@ -73,6 +74,18 @@ export const SiteFooter = () => (
 						<img
 							src={DEVHUB_BADGE}
 							alt="Featured on DevHub"
+							height={44}
+							loading="lazy"
+							decoding="async"
+							referrerPolicy="no-referrer"
+							className="h-11 w-auto"
+						/>
+					</a>
+					<a href={STARTUP_TALK_URL} target="_blank" rel="noopener noreferrer">
+						<img
+							src={STARTUP_TALK_BADGE}
+							alt="Startup in Spotlight: SplitBiller on Startup.Talk"
+							width={147}
 							height={44}
 							loading="lazy"
 							decoding="async"
