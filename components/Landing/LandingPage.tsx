@@ -121,6 +121,11 @@ export const LandingPage = () => {
 				<div className="mx-auto max-w-4xl">
 					<SectionHeading>See it in action</SectionHeading>
 					<PromoVideo />
+					<p className="mt-4 text-center text-sm">
+						<TrackedLink href="/demo" location="video_watch_page" className="font-medium text-brand-700 hover:underline">
+							Watch the demo on its own page
+						</TrackedLink>
+					</p>
 				</div>
 			</section>
 

@@ -5,12 +5,7 @@ import { Play } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { prefersStillMedia } from "@/utils/media";
 
-// Served from our own CDN with the page (2 MB, 720p). Set NEXT_PUBLIC_PROMO_VIDEO_URL to host it elsewhere.
-// Source: brag-output/whats-new (re-render there, then re-encode; see its brag-plan.md).
-const SRC = process.env.NEXT_PUBLIC_PROMO_VIDEO_URL || "/promo/splitbiller-promo.mp4";
-const POSTER = "/promo/splitbiller-promo-poster.jpg";
-const LABEL =
-	"SplitBiller in 40 seconds: who owes whom, paying by UPI, end-to-end encrypted shared groups, joining without your name, group themes, split links and free tools";
+import { PROMO_VIDEO_LABEL as LABEL, PROMO_VIDEO_POSTER as POSTER, PROMO_VIDEO_SRC as SRC } from "@/content/promoVideo";
 
 /**
  * The homepage promo, built to cost the page nothing until it's wanted.
