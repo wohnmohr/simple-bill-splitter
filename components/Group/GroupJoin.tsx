@@ -12,6 +12,7 @@ import { SETTLE_PARAM, forgetSync, joinGroup } from "@/utils/groupSync";
 import { openOnSettleUp } from "@/utils/shareImport";
 import { type GroupLink, parseGroupFragment, stretchPassphrase } from "@/utils/groupVault";
 import { newId } from "@/utils/ids";
+import { awaitWelcome } from "@/utils/joinWelcome";
 import { loadGroupsFromStorage, saveGroupsToStorage } from "@/utils/storage";
 
 type State =
@@ -86,6 +87,7 @@ export const GroupJoin = () => {
 		}
 		const joined: Group = asMe({ ...result.group, sync }, me);
 		saveGroupsToStorage([...now, joined]);
+		awaitWelcome(localId);
 		track("group_joined", { passphrase: Boolean(sync.pass), members: joined.members.length, personal: Boolean(me), seconds });
 		// Someone joining a group with bills in it wants to know what they owe first.
 		if (joined.expenses.some((e) => e.kind !== "payment")) openOnSettleUp();

@@ -6,6 +6,7 @@ import { formatCurrency } from "@/utils/formatting";
 import { myBalance, myTotals, totalSpent } from "@/utils/calculations";
 import { BalanceHeadline } from "@/components/Group/GroupSelector";
 import { InstallCard } from "@/components/Group/InstallCard";
+import { welcomePending } from "@/utils/joinWelcome";
 import { BackupCard } from "@/components/Group/BackupCard";
 import { PasteLink } from "@/components/Group/PasteLink";
 import { RemindCard } from "@/components/Group/RemindCard";
@@ -168,7 +169,8 @@ export const GroupsHome = ({
 			<div className="mt-4 text-sm">
 				<PasteLink />
 			</div>
-			{groups.some((g) => g.expenses.length > 0) && <InstallCard />}
+			{/* Not before someone who just joined has been welcomed into their group. */}
+			{groups.some((g) => g.expenses.length > 0) && !welcomePending(groups.map((g) => g.id)) && <InstallCard />}
 		</div>
 	);
 };
