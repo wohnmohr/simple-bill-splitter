@@ -9,6 +9,7 @@ const PATHS = [
 	"",
 	"/tools",
 	"/features",
+	"/demo",
 	"/split",
 	...[...TEMPLATES.map((t) => t.id), "by-item"].map((id) => `/split/${id}`),
 	...ALL_TOOL_SLUGS.map((slug) => `/${slug}`),
